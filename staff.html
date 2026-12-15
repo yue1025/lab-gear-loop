@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff View · {brand}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="staff">
+<main>
+  <section class="page-hero" style="padding-bottom:32px">
+    <div class="container">
+      <p class="eyebrow">Staff view</p>
+      <h1 class="h-lg">Request dashboard</h1>
+      <p class="lead">Where the company side reviews requests and moves them through the loop.</p>
+    </div>
+  </section>
+  <section class="section tight" style="padding-top:0">
+    <div class="container">
+      <div class="banner">Demo only: there is no login, and changes are saved in this browser. Change a status here, then open <a href="my-requests.html">My Requests</a> to see what the student sees.</div>
+      <div class="grid grid-4" id="stats" style="margin-bottom:32px"></div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>ID</th><th>Gear</th><th>Type</th><th>Team</th><th>Need by</th><th>Return by</th><th>Status</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="btn-row" style="margin-top:24px"><button class="btn btn-ghost" id="reset">Reset demo data</button></div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  const rows = document.getElementById("rows");
+  const stats = document.getElementById("stats");
+  function render() {
+    const reqs = Store.all();
+    const count = (keys) => reqs.filter((r) => keys.includes(r.status)).length;
+    stats.innerHTML = [
+      ["New", count(["submitted", "reviewing"])],
+      ["In production", count(["building", "ready"])],
+      ["Out on loan", count(["in-use"])],
+      ["Returned & reused", count(["returned", "reused"])],
+    ].map(([k, v]) => `<div class="card"><div class="stat-num" style="font-size:40px">${v}</div><div class="stat-label">${k}</div></div>`).join("");
+    rows.innerHTML = reqs.map((r) => `
+      <tr>
+        <td class="code">${r.id}</td>
+        <td><strong>${esc(r.title)}</strong></td>
+        <td>${r.type === "borrow" ? "Borrow" : "Custom"}</td>
+        <td>${esc(r.name)}<br><span class="muted">${esc(r.school)}</span></td>
+        <td>${r.needBy}</td>
+        <td>${r.returnBy}</td>
+        <td><select data-id="${r.id}" aria-label="Status for ${r.id}">${STATUSES.map((s) => `<option value="${s.key}" ${s.key === r.status ? "selected" : ""}>${s.label}</option>`).join("")}</select></td>
+      </tr>`).join("");
+  }
+  rows.addEventListener("change", (e) => {
+    if (!e.target.matches("select")) return;
+    Store.update(e.target.dataset.id, { status: e.target.value });
+    toast(e.target.dataset.id + " → " + e.target.selectedOptions[0].text);
+    render();
+  });
+  document.getElementById("reset").addEventListener("click", () => {
+    Store.reset();
+    render();
+    toast("Demo data reset.");
+  });
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Requests · {brand}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="requests">
+<main>
+  <section class="page-hero" style="padding-bottom:40px">
+    <div class="container">
+      <p class="eyebrow">My Requests</p>
+      <h1 class="h-lg">Track your gear.</h1>
+      <p class="lead">See where each request is, from review to return. In this demo, requests are saved only in this browser.</p>
+    </div>
+  </section>
+  <section class="section tight" style="padding-top:0">
+    <div class="container" id="list"></div>
+  </section>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  const list = document.getElementById("list");
+  const newId = new URLSearchParams(location.search).get("new");
+
+  function render() {
+    const reqs = Store.all();
+    if (!reqs.length) {
+      list.innerHTML = '<div class="empty card"><h3 class="h-md">No requests yet</h3><p class="muted" style="margin:12px 0 24px">Start one and it will show up here.</p><a class="btn btn-primary" href="request.html">Start a request</a></div>';
+      return;
+    }
+    list.innerHTML = reqs.map((r) => {
+      const idx = STATUSES.findIndex((s) => s.key === r.status);
+      const st = STATUSES[idx];
+      const canReturn = r.status === "in-use";
+      const canExtend = r.status === "in-use" || r.status === "ready";
+      return `
+      <article class="order" id="${r.id}">
+        <div class="order-head">
+          <div>
+            <div class="tag-row" style="margin-bottom:8px"><span class="code">${r.id}</span>${r.id === newId ? '<span class="tag ok">Just submitted</span>' : ""}${r.demo ? '<span class="tag">Sample</span>' : ""}</div>
+            <h3>${esc(r.title)}</h3>
+            <p class="muted" style="font-size:15px;margin-top:4px">${esc(r.name)} · ${esc(r.school)}</p>
+          </div>
+          <div style="text-align:right;font-size:14px" class="muted">Need by <strong style="color:var(--text)">${r.needBy}</strong><br>Return by <strong style="color:var(--text)">${r.returnBy}</strong></div>
+        </div>
+        <div class="timeline">${STATUSES.map((s, i) => `<div class="pt ${i < idx ? "done" : ""} ${i === idx ? "now" : ""}">${s.label}</div>`).join("")}</div>
+        <p class="order-note"><strong style="color:var(--text)">${st.label}.</strong> ${st.note}</p>
+        <div class="order-actions">
+          ${canReturn ? `<button class="btn btn-primary" data-act="return" data-id="${r.id}">Schedule return</button>` : ""}
+          ${canExtend ? `<button class="btn btn-ghost" data-act="extend" data-id="${r.id}">Extend 1 week</button>` : ""}
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  list.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-act]");
+    if (!b) return;
+    const r = Store.all().find((x) => x.id === b.dataset.id);
+    if (b.dataset.act === "return") {
+      Store.update(r.id, { status: "returned" });
+      toast("Return scheduled. Thanks for keeping the loop going!");
+    } else {
+      const d = new Date(r.returnBy);
+      d.setDate(d.getDate() + 7);
+      Store.update(r.id, { returnBy: d.toISOString().slice(0, 10) });
+      toast("Return date extended by one week.");
+    }
+    render();
+  });
+
+  render();
+  if (newId) {
+    toast("Request " + newId + " submitted.");
+    setTimeout(() => document.getElementById(newId)?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
+  }
+</script>
+</body>
+</html>

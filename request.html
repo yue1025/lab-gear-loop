@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start a Request · {brand}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="request">
+<main>
+  <section class="page-hero" style="padding-bottom:40px">
+    <div class="container narrow">
+      <p class="eyebrow">Start a request</p>
+      <h1 class="h-lg">Tell us about your experiment.</h1>
+      <p class="lead">It takes about three minutes. We'll reply within a few school days.</p>
+    </div>
+  </section>
+
+  <section class="section tight" style="padding-top:0">
+    <div class="container narrow">
+      <form class="form-card" id="form" novalidate>
+        <div class="steps-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+        <fieldset class="form-step" data-step="0" style="border:0;padding:0;margin:0">
+          <legend class="h-md" style="margin-bottom:24px">What do you need?</legend>
+          <div class="choice-grid field">
+            <div class="choice"><input type="radio" name="type" id="t-borrow" value="borrow" checked><label for="t-borrow"><strong>Borrow from the library</strong><span>Ready-made gear we've already built.</span></label></div>
+            <div class="choice"><input type="radio" name="type" id="t-custom" value="custom"><label for="t-custom"><strong>Custom build</strong><span>Something that doesn't exist yet.</span></label></div>
+          </div>
+          <div class="field">
+            <label for="course">Course topic</label>
+            <select id="course" name="course"></select>
+          </div>
+          <div class="field" id="gear-field">
+            <label for="gear">Which gear?</label>
+            <select id="gear" name="gear"></select>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-step" data-step="1" hidden style="border:0;padding:0;margin:0">
+          <legend class="h-md" style="margin-bottom:24px">Your experiment</legend>
+          <div class="field" id="title-field">
+            <label for="title">Name the gear you need</label>
+            <input type="text" id="title" name="title" placeholder="e.g. Pendulum release clamp">
+          </div>
+          <div class="field">
+            <label for="details">What are you measuring, and what does the gear need to do?</label>
+            <textarea id="details" name="details" placeholder="e.g. We time how fast leaf disks float under different light intensities. We need to change the light in equal steps without moving the lamp."></textarea>
+            <div class="hint">The more specific, the better: sizes, materials, what it holds, what it must block.</div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="size">Approximate size (optional)</label><input type="text" id="size" name="size" placeholder="e.g. 40 × 30 × 50 cm"></div>
+            <div class="field"><label for="qty">Quantity</label><input type="number" id="qty" name="qty" min="1" max="10" value="1"></div>
+          </div>
+          <div class="field">
+            <label for="sketch">Sketch or photo (optional)</label>
+            <input type="file" id="sketch" name="sketch" accept="image/*">
+            <div class="hint">Shown here as a preview only. In this demo, files are not uploaded anywhere.</div>
+            <img id="sketch-preview" class="preview-img" alt="" hidden>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-step" data-step="2" hidden style="border:0;padding:0;margin:0">
+          <legend class="h-md" style="margin-bottom:24px">Your team</legend>
+          <div class="field-row">
+            <div class="field"><label for="name">Team or student name</label><input type="text" id="name" name="name" autocomplete="off"></div>
+            <div class="field"><label for="school">School</label><input type="text" id="school" name="school" autocomplete="off"></div>
+          </div>
+          <div class="field"><label for="email">Contact email</label><input type="email" id="email" name="email" autocomplete="off" placeholder="name@example.com"></div>
+          <div class="field-row">
+            <div class="field"><label for="needBy">Need it by</label><input type="date" id="needBy" name="needBy"></div>
+            <div class="field"><label for="returnBy">Return by</label><input type="date" id="returnBy" name="returnBy"><div class="hint">Standard loan: 4 weeks.</div></div>
+          </div>
+        </fieldset>
+
+        <div class="form-step" data-step="3" hidden>
+          <h2 class="h-md" style="margin-bottom:24px">Review your request</h2>
+          <dl class="review-list" id="review"></dl>
+          <label style="display:flex;gap:10px;margin-top:24px;font-size:15px;align-items:flex-start"><input type="checkbox" id="agree" style="margin-top:4px"> <span>I'll return the gear by the return date so it can be reused. <a href="how-it-works.html" target="_blank">Read the terms</a></span></label>
+        </div>
+
+        <p class="error" id="error" role="alert"></p>
+        <div class="form-nav">
+          <button type="button" class="btn btn-ghost" id="back">Back</button>
+          <button type="button" class="btn btn-primary" id="next">Continue</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  const form = document.getElementById("form");
+  const steps = [...form.querySelectorAll(".form-step")];
+  const bars = [...form.querySelectorAll(".steps-bar span")];
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  let step = 0;
+
+  $("course").innerHTML = COURSES.map((c) => `<option value="${c.id}">${c.title} (${c.subtitle})</option>`).join("") + '<option value="other">Other topic</option>';
+  function fillGear() {
+    const c = $("course").value;
+    const list = SAMPLES.filter((s) => c === "other" || s.usedIn.includes(c));
+    $("gear").innerHTML = (list.length ? list : SAMPLES).map((s) => `<option value="${s.id}">${s.name} (${s.code})${s.status !== "Available" ? " · " + s.status : ""}</option>`).join("");
+  }
+  const type = () => form.type.value;
+  function syncType() {
+    $("gear-field").hidden = type() !== "borrow";
+    $("title-field").hidden = type() !== "custom";
+  }
+
+  // Pre-fill from links like request.html?gear=black-box or ?course=bubbles or ?type=custom
+  if (params.get("type") === "custom") $("t-custom").checked = true;
+  const g = SAMPLES.find((s) => s.id === params.get("gear"));
+  if (params.get("course")) $("course").value = params.get("course");
+  if (g) $("course").value = g.usedIn[0];
+  fillGear();
+  if (g) $("gear").value = g.id;
+  syncType();
+  $("course").addEventListener("change", fillGear);
+  form.addEventListener("change", (e) => { if (e.target.name === "type") syncType(); });
+
+  const iso = (d) => d.toISOString().slice(0, 10);
+  const today = new Date();
+  $("needBy").min = iso(today);
+  $("needBy").addEventListener("change", () => {
+    if (!$("needBy").value) return;
+    const d = new Date($("needBy").value);
+    d.setDate(d.getDate() + 28);
+    $("returnBy").value = iso(d);
+    $("returnBy").min = $("needBy").value;
+  });
+
+  $("sketch").addEventListener("change", () => {
+    const f = $("sketch").files[0];
+    const img = $("sketch-preview");
+    if (f) { img.src = URL.createObjectURL(f); img.hidden = false; } else { img.hidden = true; }
+  });
+
+  function validate() {
+    const v = (id) => $(id).value.trim();
+    if (step === 1) {
+      if (type() === "custom" && !v("title")) return "Please give the gear a name.";
+      if (v("details").length < 15) return "Please describe your experiment in a sentence or two.";
+    }
+    if (step === 2) {
+      if (!v("name") || !v("school")) return "Please enter your team name and school.";
+      if (!/^\S+@\S+\.\S+$/.test(v("email"))) return "Please enter a valid email address.";
+      if (!v("needBy") || !v("returnBy")) return "Please choose the dates.";
+      if (v("returnBy") < v("needBy")) return "The return date must be after the start date.";
+    }
+    if (step === 3 && !$("agree").checked) return "Please agree to return the gear.";
+    return "";
+  }
+
+  function data() {
+    const gear = SAMPLES.find((s) => s.id === $("gear").value);
+    const course = $("course").value;
+    return {
+      type: type(),
+      gearId: type() === "borrow" ? gear.id : "",
+      title: type() === "borrow" ? `${gear.name} (${gear.code})` : "Custom: " + $("title").value.trim(),
+      course,
+      details: $("details").value.trim(),
+      size: $("size").value.trim(),
+      qty: $("qty").value,
+      sketch: $("sketch").files[0]?.name || "",
+      name: $("name").value.trim(),
+      school: $("school").value.trim(),
+      email: $("email").value.trim(),
+      needBy: $("needBy").value,
+      returnBy: $("returnBy").value,
+    };
+  }
+
+  function renderReview() {
+    const d = data();
+    const courseName = d.course === "other" ? "Other topic" : COURSES.find((c) => c.id === d.course).title;
+    const rows = [
+      ["Request", d.type === "borrow" ? "Borrow from library" : "Custom build"],
+      ["Gear", d.title],
+      ["Course topic", courseName],
+      ["Experiment", d.details],
+      ["Size / quantity", (d.size || "Not specified") + " · " + d.qty],
+      ["Sketch", d.sketch || "None"],
+      ["Team", d.name + ", " + d.school],
+      ["Email", d.email],
+      ["Dates", d.needBy + " → " + d.returnBy],
+    ];
+    $("review").innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+  }
+
+  function show(n, scroll = true) {
+    step = n;
+    steps.forEach((s, i) => (s.hidden = i !== n));
+    bars.forEach((b, i) => b.classList.toggle("on", i <= n));
+    $("back").style.visibility = n === 0 ? "hidden" : "visible";
+    $("next").textContent = n === steps.length - 1 ? "Submit request" : "Continue";
+    $("error").textContent = "";
+    if (n === 3) renderReview();
+    if (scroll) form.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  $("back").addEventListener("click", () => show(step - 1));
+  $("next").addEventListener("click", () => {
+    const err = validate();
+    if (err) { $("error").textContent = err; return; }
+    if (step < steps.length - 1) return show(step + 1);
+    const saved = Store.add(data());
+    location.href = "my-requests.html?new=" + saved.id;
+  });
+  show(0, false);
+</script>
+</body>
+</html>

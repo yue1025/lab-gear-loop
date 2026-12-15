@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{brand} · Custom lab gear for student research</title>
+  <meta name="description" content="We build the lab gear your school experiment needs, lend it to you, and reuse it for the next team.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Lab gear for high school research</p>
+        <h1 class="h-xl">Built for your experiment.<br><span class="film-text">Back for the next one.</span></h1>
+        <p class="lead">You designed the perfect experiment, but the equipment you need doesn't exist. Tell us what you need. We build it, lend it to you, and once you return it, it goes on to help the next team.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="request.html">Start a request</a>
+          <a class="btn btn-ghost" href="experiments.html">Explore experiments</a>
+        </div>
+      </div>
+      <div class="hero-media reveal">
+        <img src="assets/img/bubble.jpg" alt="A soap bubble showing bands of interference colors, photographed inside the Black Box">
+        <span class="caption">Shot inside our Black Box + Diffuse Light Table</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow center stack">
+      <p class="eyebrow reveal">The problem</p>
+      <h2 class="h-lg reveal">Great experiments get stuck on missing equipment.</h2>
+      <p class="lead reveal">In inquiry courses, students spend weeks designing an experiment, only to find that nothing on the market fits it. So they improvise with tape and cardboard, often for a single use, and then throw it away.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="center stack" style="margin-bottom:56px">
+        <p class="eyebrow reveal">How it works</p>
+        <h2 class="h-lg reveal">One piece of gear. Many experiments.</h2>
+      </div>
+      <div class="loop">
+        <div class="card reveal" data-delay="0"><div class="step-num">1</div><h3>Request</h3><p>Pick gear from our library, or describe what your experiment needs.</p><span class="loop-arrow">→</span></div>
+        <div class="card reveal" data-delay="80"><div class="step-num">2</div><h3>We build</h3><p>We design and make it to fit your setup, or prepare an existing piece.</p><span class="loop-arrow">→</span></div>
+        <div class="card reveal" data-delay="160"><div class="step-num">3</div><h3>You experiment</h3><p>Borrow it for as long as your project runs.</p><span class="loop-arrow">→</span></div>
+        <div class="card reveal" data-delay="240"><div class="step-num">4</div><h3>Return &amp; reuse</h3><p>Bring it back. We inspect, repair and lend it to the next team.</p></div>
+      </div>
+      <p class="loop-back reveal">↺ Every return starts a new loop</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="feature-img contain reveal"><img src="assets/img/black-box.jpg" alt="Inside the Black Box: a cardboard enclosure painted matte black"></div>
+      <div class="stack reveal">
+        <p class="eyebrow">Circular economy, in practice</p>
+        <h2 class="h-lg">One box. Two research projects.</h2>
+        <p class="lead">Our Black Box was first built so we could film the colors of soap bubbles without room reflections. When we moved on to photosynthesis, we didn't build a new one. We added a lamp insert and used the same box again.</p>
+        <div class="btn-row"><a class="btn btn-ghost" href="samples.html">See the Gear Library</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="center stack" style="margin-bottom:56px">
+        <p class="eyebrow reveal">Impact</p>
+        <h2 class="h-lg reveal">Built once. Used again and again.</h2>
+      </div>
+      <div class="grid grid-4 center">
+        <div class="stat reveal"><div class="stat-num film-text" data-count="3">3</div><div class="stat-label">pieces of gear in the library</div></div>
+        <div class="stat reveal" data-delay="80"><div class="stat-num film-text" data-count="2">2</div><div class="stat-label">research projects served</div></div>
+        <div class="stat reveal" data-delay="160"><div class="stat-num film-text" data-count="100" data-suffix="%">100%</div><div class="stat-label">recycled cardboard bodies</div></div>
+        <div class="stat reveal" data-delay="240"><div class="stat-num film-text">4 wk</div><div class="stat-label">standard loan period</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="stack" style="margin-bottom:48px">
+        <p class="eyebrow reveal">Start from a course</p>
+        <h2 class="h-lg reveal">Experiments we already support</h2>
+        <p class="lead reveal">Based on the topics in the high school Natural Science Inquiry &amp; Practice course.</p>
+      </div>
+      <div class="grid grid-2" id="course-cards"></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container narrow center stack">
+      <h2 class="h-lg reveal">Have an experiment in mind?</h2>
+      <p class="lead reveal">Tell us what you're measuring and what's in the way. We'll take it from there.</p>
+      <div class="btn-row reveal"><a class="btn btn-primary" href="request.html">Start a request</a><a class="btn btn-ghost" href="how-it-works.html">Read the borrowing terms</a></div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  const wrap = document.getElementById("course-cards");
+  wrap.innerHTML = COURSES.map((c, i) =>
+    '<a class="card card-link reveal" data-delay="' + i * 80 + '" href="experiments.html#' + c.id + '">' +
+    '<p class="eyebrow">' + c.subtitle + '</p><h3 class="h-md" style="margin-bottom:14px">' + c.title + '</h3>' +
+    '<p>' + c.summary + '</p><p style="margin-top:18px;color:var(--brand)" class="link-arrow">' + c.directions.length + ' experiment directions</p></a>'
+  ).join("");
+  observeReveal(wrap);
+</script>
+</body>
+</html>
