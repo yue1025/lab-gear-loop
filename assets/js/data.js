@@ -85,7 +85,7 @@ window.SAMPLES = [
     code: "BX-01",
     name: "Black Box",
     status: "Available",
-    image: "assets/img/black-box.jpg",
+    image: "assets/img/black-box.webp",
     short: "A light-tight enclosure with a matte black interior.",
     description:
       "A cardboard enclosure painted matte black inside, with a camera port and an access port. It blocks room reflections so only the light you choose reaches your sample.",
@@ -102,7 +102,7 @@ window.SAMPLES = [
     code: "LT-01",
     name: "Diffuse Light Table",
     status: "Available",
-    image: "assets/img/light-table.jpg",
+    image: "assets/img/light-table.webp",
     short: "Turns a phone flashlight into an even, white light source.",
     description:
       "A cardboard frame sealed on top with taped white paper. Place a phone flashlight underneath facing up and the paper spreads it into a soft, uniform white surface, which gives bubbles clean, saturated interference colors.",

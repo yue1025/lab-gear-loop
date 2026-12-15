@@ -38,7 +38,7 @@
   el.innerHTML = SAMPLES.map((s, i) => `
     <article class="card sample-card reveal" id="${s.id}" data-delay="${i * 80}">
       <div class="sample-img ${s.image ? "" : "placeholder"}">
-        ${s.image ? `<img src="${s.image}" alt="${s.name}">` : "Photo coming soon"}
+        ${s.image ? `<img src="${s.image}" alt="${s.name}">` : `<div class="center"><svg class="placeholder-mark" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="10" y="14" width="52" height="44" rx="4"/><path d="M10 26h52M10 38h52M10 50h52" stroke-dasharray="3 3"/></svg>Photo coming soon</div>`}
       </div>
       <div class="sample-body">
         <div class="tag-row"><span class="tag ${s.status === "Available" ? "ok" : "proto"}">${s.status}</span><span class="code">${s.code}</span></div>

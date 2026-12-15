@@ -48,7 +48,7 @@
             <h3>${esc(r.title)}</h3>
             <p class="muted" style="font-size:15px;margin-top:4px">${esc(r.name)} · ${esc(r.school)}</p>
           </div>
-          <div style="text-align:right;font-size:14px" class="muted">Need by <strong style="color:var(--text)">${r.needBy}</strong><br>Return by <strong style="color:var(--text)">${r.returnBy}</strong></div>
+          <div class="muted order-dates">Need by <strong style="color:var(--text)">${r.needBy}</strong><br>Return by <strong style="color:var(--text)">${r.returnBy}</strong></div>
         </div>
         <div class="timeline">${STATUSES.map((s, i) => `<div class="pt ${i < idx ? "done" : ""} ${i === idx ? "now" : ""}">${s.label}</div>`).join("")}</div>
         <p class="order-note"><strong style="color:var(--text)">${st.label}.</strong> ${st.note}</p>

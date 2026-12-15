@@ -4,7 +4,7 @@
   const page = document.body.dataset.page || "";
 
   const logoSvg =
-    '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2ec4d6"/><stop offset=".5" stop-color="#5ee07a"/><stop offset="1" stop-color="#c86bfa"/></linearGradient></defs><circle cx="16" cy="16" r="11" fill="none" stroke="url(#lg)" stroke-width="4"/><path d="M24.5 6.5l3 6.5-7 .5" fill="none" stroke="#0e7c66" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2ec4d6"/><stop offset=".5" stop-color="#5ee07a"/><stop offset="1" stop-color="#c86bfa"/></linearGradient></defs><circle cx="16" cy="16" r="11" fill="none" stroke="url(#lg)" stroke-width="4"/><path d="M24.5 6.5l3 6.5-7 .5" fill="none" stroke="#3ad6ae" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   const links = [
     ["experiments", "experiments.html", "Experiments"],
@@ -45,6 +45,43 @@
     '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + " " + S.brand + ". A student project for demonstration.</span><span>Requests on this site are simulated and stored only in your browser.</span></div>" +
     "</div>";
   document.body.append(footer);
+
+  // Background glows (decoration only)
+  const glow = document.createElement("div");
+  glow.className = "bg-glow";
+  glow.setAttribute("aria-hidden", "true");
+  glow.innerHTML = "<span></span><span></span><span></span>";
+  document.body.prepend(glow);
+
+  // Cursor spotlight on cards
+  document.addEventListener("pointermove", (e) => {
+    const card = e.target.closest && e.target.closest(".card");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", e.clientX - r.left + "px");
+    card.style.setProperty("--my", e.clientY - r.top + "px");
+  });
+
+  // Count-up numbers: <span data-count="12" data-suffix="%">
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const counters = "IntersectionObserver" in window && !reduce
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          counters.unobserve(e.target);
+          const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || "";
+          const t0 = performance.now(), dur = 1200;
+          const step = (t) => {
+            const p = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+            el.textContent = v + suf;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          el.textContent = "0" + suf;
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0.6 })
+    : null;
+  if (counters) document.querySelectorAll("[data-count]").forEach((el) => counters.observe(el));
 
   document.querySelectorAll("[data-brand]").forEach((el) => (el.textContent = S.brand));
   document.title = document.title.replace("{brand}", S.brand);
