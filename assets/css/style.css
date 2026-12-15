@@ -140,15 +140,6 @@ body::before {
   -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 55%, #000 45%, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 65% at 50% 55%, #000 45%, transparent 75%);
 }
-/* An iridescent ring behind the bubble: a quiet echo of the logo and the loop */
-.hero-ring {
-  position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; z-index: 0; top: 6%;
-  background: conic-gradient(from 0deg, #ff9a3c, #ffd23f, #5ee07a, #2ec4d6, #5b7cfa, #c86bfa, #ff6b9a, #ff9a3c);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
-  opacity: 0.5; animation: spin 60s linear infinite;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
 .hero-media .caption { z-index: 2; position: absolute; left: 50%; transform: translateX(-50%); bottom: 6%; font-size: 12px; color: var(--muted); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; white-space: nowrap; backdrop-filter: blur(10px); }
 .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 12px 5px 6px; margin-bottom: 28px; background: rgba(255, 255, 255, 0.03); }
 .pill b { font-weight: 600; color: var(--brand-ink); background: var(--brand); border-radius: 999px; padding: 2px 8px; font-size: 11px; letter-spacing: 0.04em; }
@@ -342,7 +333,7 @@ details p { margin-top: 12px; color: var(--muted); }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .card-link:hover, .sample-card:hover .sample-img img { transform: none; }
-  .bg-glow span, .hero-ring { animation: none; }
+  .bg-glow span { animation: none; }
 }
 
 /* ---------- Responsive ---------- */
