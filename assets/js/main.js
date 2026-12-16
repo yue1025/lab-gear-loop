@@ -128,13 +128,14 @@
 
 /* Demo store: requests live in localStorage so the site works with no server. */
 window.Store = (function () {
-  const KEY = "demo-requests-v3";
+  const KEY = "demo-requests-v4";
   const seed = [
     {
       id: "REQ-1027",
       type: "borrow",
       gearId: "black-box",
       title: "Black Box (BX-01)",
+      items: [{ id: "black-box", qty: 1 }],
       qty: 1,
       course: "photosynthesis",
       name: "Demo Team A",
@@ -151,8 +152,9 @@ window.Store = (function () {
       id: "REQ-1029",
       type: "borrow",
       gearId: "beaker",
-      title: "Glass Beaker, 100 mL (GL-01)",
-      qty: 6,
+      title: "Glass Beaker, 100 mL + 2 more",
+      items: [{ id: "beaker", qty: 6 }, { id: "cylinder", qty: 1 }, { id: "rod", qty: 2 }],
+      qty: 9,
       course: "bubbles",
       name: "Demo Team C",
       school: "Demo High School",
@@ -219,8 +221,14 @@ window.Gear = (function () {
   const OUT = ["ready", "in-use"];
   const all = () => SAMPLES.map((g) => Object.assign({ kind: "custom" }, g)).concat(LAB.map((g) => Object.assign({ kind: "lab", status: "Available" }, g)));
   const find = (id) => all().find((g) => g.id === id);
+  // Items in a request. Older requests stored one gearId + qty instead of an items list.
+  function items(r) {
+    if (Array.isArray(r.items)) return r.items;
+    return r.type === "borrow" && r.gearId ? [{ id: r.gearId, qty: +r.qty || 1 }] : [];
+  }
+  const pieces = (r) => (r.type === "borrow" ? items(r).reduce((n, i) => n + (+i.qty || 0), 0) : +r.qty || 1);
   function onLoan(id) {
-    return Store.all().filter((r) => r.gearId === id && OUT.includes(r.status)).reduce((n, r) => n + (+r.qty || 1), 0);
+    return Store.all().filter((r) => OUT.includes(r.status)).reduce((n, r) => n + items(r).filter((i) => i.id === id).reduce((m, i) => m + (+i.qty || 0), 0), 0);
   }
   function available(id) {
     const g = find(id);
@@ -232,16 +240,170 @@ window.Gear = (function () {
     if (!from || !to) return 0;
     return Math.max(1, Math.ceil((new Date(to) - new Date(from)) / 864e5 / 7));
   }
+  // Weekly price of a list of {id, qty}
+  const perWeek = (list) => list.reduce((n, i) => n + ((find(i.id) || {}).price || 0) * (+i.qty || 0), 0);
   function cost(r) {
-    const g = find(r.gearId);
-    if (!g) return null;
-    return g.price * (+r.qty || 1) * weeks(r.needBy, r.returnBy);
+    const list = items(r);
+    if (!list.length) return null;
+    return perWeek(list) * weeks(r.needBy, r.returnBy);
   }
+  const summary = (list) => list.map((i) => (find(i.id) || {}).name + " ×" + i.qty).join(", ");
   function stockLabel(g) {
     if (g.stock === 0) return { text: "Not yet available", cls: "proto" };
     const a = available(g.id);
     if (a === 0) return { text: "Out of stock", cls: "out" };
     return { text: a + " of " + g.stock + " available", cls: a <= Math.max(1, Math.floor(g.stock * 0.2)) ? "low" : "ok" };
   }
-  return { all, find, onLoan, available, price, perUnit, weeks, cost, stockLabel };
+  return { all, find, items, pieces, onLoan, available, price, perUnit, weeks, perWeek, cost, summary, stockLabel };
+})();
+
+/* Borrow list: gear a team plans to borrow, kept in localStorage until they send a request. */
+window.List = (function () {
+  const KEY = "borrow-list-v1";
+  const read = () => {
+    try { return (JSON.parse(localStorage.getItem(KEY)) || []).filter((i) => Gear.find(i.id)); } catch (e) { return []; }
+  };
+  function write(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("list:change"));
+  }
+  const max = (id) => Math.max(1, Gear.find(id).stock || 10);
+  function add(id, qty) {
+    const list = read(), it = list.find((i) => i.id === id);
+    if (it) it.qty = Math.min(max(id), it.qty + (qty || 1));
+    else list.push({ id, qty: Math.min(max(id), qty || 1) });
+    write(list);
+  }
+  function set(id, qty) {
+    write(read().map((i) => (i.id === id ? { id, qty: Math.max(1, Math.min(max(id), qty)) } : i)));
+  }
+  const remove = (id) => write(read().filter((i) => i.id !== id));
+  const clear = () => write([]);
+  const has = (id) => read().some((i) => i.id === id);
+  const count = () => read().reduce((n, i) => n + i.qty, 0);
+  return { get: read, add, set, remove, clear, has, count, max };
+})();
+
+/* Borrow list button in the header and the slide-out panel. */
+(function () {
+  const nav = document.querySelector(".nav-inner");
+  if (!nav) return;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "list-btn";
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 14h7M8.5 18h4"/></svg><span class="list-label">List</span><span class="list-count" hidden></span>';
+  nav.insertBefore(btn, nav.querySelector(".btn-primary"));
+
+  const drawer = document.createElement("div");
+  drawer.className = "drawer";
+  drawer.hidden = true;
+  drawer.innerHTML =
+    '<div class="drawer-backdrop" data-close></div>' +
+    '<aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">' +
+    '<div class="drawer-head"><div><p class="eyebrow" style="margin:0 0 6px">Your borrow list</p><h2 id="drawer-title" class="h-md">Gear to borrow</h2></div>' +
+    '<button type="button" class="drawer-close" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+    '<div class="drawer-body"></div>' +
+    '<div class="drawer-foot"></div>' +
+    "</aside>";
+  document.body.append(drawer);
+  const body = drawer.querySelector(".drawer-body"), foot = drawer.querySelector(".drawer-foot");
+
+  // Editable rows, shared with the request form
+  window.listRows = function (list) {
+    return list.map((i) => {
+      const g = Gear.find(i.id), a = Gear.available(g.id);
+      const note = g.stock === 0 ? '<span class="tag proto">Waitlist</span>' : i.qty > a ? '<span class="tag low">' + a + " free now</span>" : "";
+      const thumb = g.image ? '<img src="' + g.image + '" alt="">' : '<span class="li-ph"></span>';
+      return '<div class="li" data-id="' + g.id + '">' +
+        '<div class="li-img ' + (g.kind === "lab" && g.fit !== "cover" ? "tile" : "") + '">' + thumb + "</div>" +
+        '<div class="li-main"><strong>' + g.name + "</strong>" +
+        '<span class="muted">' + Gear.perUnit(g) + "</span>" + note + "</div>" +
+        '<div class="qty" role="group" aria-label="Quantity of ' + g.name + '">' +
+        '<button type="button" data-step="-1" aria-label="One fewer"' + (i.qty <= 1 ? " disabled" : "") + ">−</button>" +
+        "<span>" + i.qty + "</span>" +
+        '<button type="button" data-step="1" aria-label="One more"' + (i.qty >= List.max(g.id) ? " disabled" : "") + ">+</button></div>" +
+        '<button type="button" class="li-remove" aria-label="Remove ' + g.name + '"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+        "</div>";
+    }).join("");
+  };
+  // Clicks on +, − and remove inside any list of rows
+  window.bindListRows = function (root) {
+    root.addEventListener("click", (e) => {
+      const row = e.target.closest(".li");
+      if (!row) return;
+      const id = row.dataset.id, it = List.get().find((i) => i.id === id);
+      const step = e.target.closest("[data-step]");
+      if (step && it) {
+        List.set(id, it.qty + +step.dataset.step);
+        // Rows are redrawn, so put focus back on the same button
+        const again = root.querySelector('.li[data-id="' + id + '"] [data-step="' + step.dataset.step + '"]');
+        if (again && !again.disabled) again.focus();
+        else if (again) again.parentNode.querySelector("button:not([disabled])").focus();
+      }
+      if (e.target.closest(".li-remove")) {
+        List.remove(id);
+        const next = root.querySelector(".li-remove");
+        if (next) next.focus();
+      }
+    });
+  };
+  bindListRows(body);
+
+  function render() {
+    const list = List.get(), n = List.count();
+    const c = btn.querySelector(".list-count");
+    c.hidden = !n;
+    c.textContent = n;
+    btn.setAttribute("aria-label", "Borrow list, " + n + " item" + (n === 1 ? "" : "s"));
+    if (!list.length) {
+      body.innerHTML = '<div class="drawer-empty"><p>Your list is empty.</p><p class="muted">Add gear from the library, or add a whole kit from an experiment page.</p></div>';
+      foot.innerHTML = '<a class="btn btn-primary" href="samples.html">Browse the Gear Library</a><a class="btn btn-ghost" href="experiments.html">See experiment kits</a>';
+      return;
+    }
+    body.innerHTML = listRows(list);
+    foot.innerHTML =
+      '<div class="drawer-total"><span>' + n + " item" + (n === 1 ? "" : "s") + " · per week</span><strong>" + Gear.price(Gear.perWeek(list)) + "</strong></div>" +
+      '<a class="btn btn-primary" href="request.html?from=list">Continue to request</a>' +
+      '<button type="button" class="btn btn-ghost" data-clear>Clear list</button>';
+  }
+  document.addEventListener("list:change", render);
+  window.addEventListener("storage", (e) => { if (e.key === "borrow-list-v1") render(); });
+  render();
+
+  let last = null;
+  window.openList = function () {
+    last = document.activeElement;
+    drawer.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => drawer.classList.add("open"));
+    drawer.querySelector(".drawer-close").focus();
+  };
+  function close() {
+    drawer.classList.remove("open");
+    document.body.style.overflow = "";
+    setTimeout(() => (drawer.hidden = true), 250);
+    if (last) last.focus();
+  }
+  btn.addEventListener("click", openList);
+  drawer.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]")) close();
+    if (e.target.closest("[data-clear]")) { List.clear(); toast("List cleared."); }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (drawer.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "Tab") {
+      const f = [...drawer.querySelectorAll("button:not([disabled]), a[href]")];
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  // Small "added" bump on the header button
+  window.bumpList = function () {
+    btn.classList.remove("bump");
+    void btn.offsetWidth;
+    btn.classList.add("bump");
+  };
 })();

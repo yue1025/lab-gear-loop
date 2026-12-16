@@ -4,10 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Start a Request · {brand}</title>
+  <meta name="description" content="Tell us about your experiment and borrow the gear you need, or ask for a custom build.">
+  <meta name="theme-color" content="#0a0e13">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Untitled Lab">
+  <meta property="og:title" content="Start a Request · Untitled Lab">
+  <meta property="og:description" content="Tell us about your experiment and borrow the gear you need, or ask for a custom build.">
+  <meta property="og:url" content="https://yue1025.github.io/lab-gear-loop/request.html">
+  <meta property="og:image" content="https://yue1025.github.io/lab-gear-loop/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Untitled Lab: Built for your experiment. Back for the next one.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=14">
+  <link rel="stylesheet" href="assets/css/style.css?v=16">
 </head>
 <body data-page="request">
 <main>
@@ -35,12 +50,14 @@
             <select id="course" name="course"></select>
           </div>
           <div class="field" id="gear-field">
-            <label for="gear">Which gear?</label>
-            <select id="gear" name="gear"></select>
-          </div>
-          <div class="field-row" id="borrow-qty">
-            <div class="field"><label for="bqty">Quantity</label><input type="number" id="bqty" min="1" value="1"><div class="stock-hint" id="stock-hint"></div></div>
-            <div class="field"><span class="label">Price</span><div id="unit-price" style="padding:12px 0;font-size:17px"></div></div>
+            <span class="label">Gear to borrow</span>
+            <div class="form-list" id="form-list"></div>
+            <div class="add-row">
+              <select id="gear" name="gear" aria-label="Choose gear to add"></select>
+              <button type="button" class="btn btn-ghost" id="add-gear">Add</button>
+            </div>
+            <button type="button" class="link-btn" id="add-kit"></button>
+            <div class="list-total" id="form-total" style="margin-top:18px"></div>
           </div>
         </fieldset>
 
@@ -98,8 +115,8 @@
   </section>
 </main>
 
-<script src="assets/js/data.js?v=14"></script>
-<script src="assets/js/main.js?v=14"></script>
+<script src="assets/js/data.js?v=16"></script>
+<script src="assets/js/main.js?v=16"></script>
 <script>
   const form = document.getElementById("form");
   const steps = [...form.querySelectorAll(".form-step")];
@@ -111,7 +128,7 @@
   $("course").innerHTML = COURSES.map((c) => `<option value="${c.id}">${c.title} (${c.subtitle})</option>`).join("") + '<option value="other">Other topic</option>';
   const opt = (g) => {
     const a = Gear.available(g.id);
-    const note = g.stock === 0 ? "not yet available" : a === 0 ? "out of stock" : a + " available";
+    const note = g.stock === 0 ? "waitlist" : a === 0 ? "out of stock" : a + " available";
     return `<option value="${g.id}">${g.name} · ${Gear.perUnit(g)} · ${note}</option>`;
   };
   function fillGear() {
@@ -122,24 +139,40 @@
       `<optgroup label="Custom gear">${(custom.length ? custom : SAMPLES).map(opt).join("")}</optgroup>` +
       `<optgroup label="Standard lab equipment">${LAB.map(opt).join("")}</optgroup>`;
     if (keep && [...$("gear").options].some((o) => o.value === keep)) $("gear").value = keep;
-    syncStock();
+    const course = COURSES.find((x) => x.id === c);
+    $("add-kit").hidden = !course;
+    if (course) $("add-kit").textContent = "+ Add the " + course.title.toLowerCase() + " starter kit (" + course.kit.length + " items)";
   }
-  function syncStock() {
+  // The borrow list, editable right here
+  function renderList() {
+    const list = List.get();
+    $("form-list").innerHTML = list.length
+      ? listRows(list)
+      : '<div class="drawer-empty"><p>No gear yet.</p><p class="muted">Pick something below and press Add, or add a starter kit.</p></div>';
+    const n = List.count();
+    $("form-total").innerHTML = list.length ? `<span>${n} item${n === 1 ? "" : "s"} · per week</span><strong>${Gear.price(Gear.perWeek(list))}</strong>` : "";
+  }
+  bindListRows($("form-list"));
+  document.addEventListener("list:change", renderList);
+  $("add-gear").addEventListener("click", () => {
     const g = Gear.find($("gear").value);
-    if (!g) return;
-    const a = Gear.available(g.id);
-    $("bqty").max = Math.max(1, g.stock);
-    $("unit-price").innerHTML = `<strong>${Gear.price(g.price)}</strong> <span class="muted">per item, per ${SITE.priceUnit}</span>`;
-    const hint = $("stock-hint");
-    const q = +$("bqty").value || 1;
-    if (g.stock === 0) { hint.textContent = "Prototype: your request joins the waitlist."; hint.className = "stock-hint warn"; }
-    else if (q > a) { hint.textContent = `Only ${a} of ${g.stock} free right now. Extra items join the waitlist.`; hint.className = "stock-hint warn"; }
-    else { hint.textContent = `${a} of ${g.stock} available`; hint.className = "stock-hint"; }
-  }
+    List.add(g.id, 1);
+    bumpList();
+    toast(g.name + " added.");
+  });
+  $("add-kit").addEventListener("click", () => {
+    const c = COURSES.find((x) => x.id === $("course").value);
+    c.kit.forEach((k) => {
+      const cur = List.get().find((i) => i.id === k.id);
+      if (!cur) List.add(k.id, k.qty);
+      else if (cur.qty < k.qty) List.set(k.id, k.qty);
+    });
+    bumpList();
+    toast("Starter kit added.");
+  });
   const type = () => form.type.value;
   function syncType() {
     $("gear-field").hidden = type() !== "borrow";
-    $("borrow-qty").hidden = type() !== "borrow";
     $("custom-row").hidden = type() !== "custom";
     $("title-field").hidden = type() !== "custom";
   }
@@ -149,12 +182,16 @@
   const g = Gear.find(params.get("gear"));
   if (params.get("course")) $("course").value = params.get("course");
   if (g && g.usedIn) $("course").value = g.usedIn[0];
+  if (!params.get("course") && !g) {
+    // Guess the topic from custom gear already in the list
+    const first = List.get().map((i) => Gear.find(i.id)).find((x) => x.usedIn);
+    if (first) $("course").value = first.usedIn[0];
+  }
   fillGear();
-  if (g) { $("gear").value = g.id; syncStock(); }
+  if (g && !List.has(g.id)) List.add(g.id, 1);
+  renderList();
   syncType();
   $("course").addEventListener("change", fillGear);
-  $("gear").addEventListener("change", syncStock);
-  $("bqty").addEventListener("input", syncStock);
   form.addEventListener("change", (e) => { if (e.target.name === "type") syncType(); });
 
   const iso = (d) => d.toISOString().slice(0, 10);
@@ -176,11 +213,7 @@
 
   function validate() {
     const v = (id) => $(id).value.trim();
-    if (step === 0 && type() === "borrow") {
-      const gg = Gear.find(v("gear")), q = +v("bqty");
-      if (!Number.isInteger(q) || q < 1) return "Please enter a quantity of at least 1.";
-      if (gg.stock > 0 && q > gg.stock) return `We only have ${gg.stock} in total. Please lower the quantity.`;
-    }
+    if (step === 0 && type() === "borrow" && !List.get().length) return "Please add at least one item to borrow.";
     if (step === 1) {
       if (type() === "custom" && !v("title")) return "Please give the gear a name.";
       if (v("details").length < 15) return "Please describe your experiment in a sentence or two.";
@@ -196,16 +229,20 @@
   }
 
   function data() {
-    const gear = Gear.find($("gear").value);
     const course = $("course").value;
+    const items = type() === "borrow" ? List.get() : [];
+    const first = items.length ? Gear.find(items[0].id) : null;
     return {
       type: type(),
-      gearId: type() === "borrow" ? gear.id : "",
-      title: type() === "borrow" ? `${gear.name} (${gear.code})` : "Custom: " + $("title").value.trim(),
+      gearId: first ? first.id : "",
+      items,
+      title: type() === "borrow"
+        ? (items.length === 1 ? `${first.name} (${first.code})` : `${first.name} + ${items.length - 1} more`)
+        : "Custom: " + $("title").value.trim(),
       course,
       details: $("details").value.trim(),
       size: $("size").value.trim(),
-      qty: type() === "borrow" ? $("bqty").value : $("qty").value,
+      qty: type() === "borrow" ? List.count() : $("qty").value,
       sketch: $("sketch").files[0]?.name || "",
       name: $("name").value.trim(),
       school: $("school").value.trim(),
@@ -220,10 +257,10 @@
     const courseName = d.course === "other" ? "Other topic" : COURSES.find((c) => c.id === d.course).title;
     const rows = [
       ["Request", d.type === "borrow" ? "Borrow from library" : "Custom build"],
-      ["Gear", d.title],
+      ["Gear", d.type === "borrow" ? Gear.summary(d.items) : d.title],
       ["Course topic", courseName],
       ["Experiment", d.details],
-      ["Quantity", d.qty],
+      ...(d.type === "custom" ? [["Quantity", d.qty]] : []),
       ...(d.type === "custom" ? [["Size", d.size || "Not specified"]] : []),
       ["Sketch", d.sketch || "None"],
       ["Team", d.name + ", " + d.school],
@@ -233,8 +270,8 @@
     $("review").innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
     const box = $("cost");
     if (d.type === "borrow") {
-      const gg = Gear.find(d.gearId), w = Gear.weeks(d.needBy, d.returnBy);
-      box.innerHTML = `<span>${Gear.price(gg.price)} × ${d.qty} item${d.qty > 1 ? "s" : ""} × ${w} week${w > 1 ? "s" : ""}</span><strong>${Gear.price(Gear.cost(d))}</strong>`;
+      const w = Gear.weeks(d.needBy, d.returnBy);
+      box.innerHTML = `<span>${Gear.price(Gear.perWeek(d.items))} per week × ${w} week${w > 1 ? "s" : ""} (${d.qty} items)</span><strong>${Gear.price(Gear.cost(d))}</strong>`;
     } else {
       box.innerHTML = `<span>Custom builds are quoted after we review your request.</span><strong>Quote</strong>`;
     }
@@ -257,6 +294,7 @@
     if (err) { $("error").textContent = err; return; }
     if (step < steps.length - 1) return show(step + 1);
     const saved = Store.add(data());
+    if (saved.type === "borrow") List.clear();
     location.href = "my-requests.html?new=" + saved.id;
   });
   show(0, false);

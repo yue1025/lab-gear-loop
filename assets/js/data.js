@@ -40,6 +40,11 @@ window.COURSES = [
       },
     ],
     gear: ["black-box", "light-table"],
+    /* Everything a team needs for this topic; "Add the whole kit" puts it all in the borrow list. */
+    kit: [
+      { id: "black-box", qty: 1 }, { id: "light-table", qty: 1 }, { id: "beaker", qty: 3 },
+      { id: "cylinder", qty: 1 }, { id: "rod", qty: 1 }, { id: "dropper", qty: 1 }, { id: "stopwatch", qty: 1 },
+    ],
     caseStudy: {
       title: "Case study: “Rainbow on a Film”",
       text: "Our own team used the Black Box and Diffuse Light Table to film 15 bubbles across three recipes. With extra glycerin, the median lifetime rose from 47.8 s to 321.7 s, about 6.7 times longer.",
@@ -76,6 +81,10 @@ window.COURSES = [
       },
     ],
     gear: ["black-box", "mesh-frames"],
+    kit: [
+      { id: "black-box", qty: 1 }, { id: "mesh-frames", qty: 1 }, { id: "beaker", qty: 3 }, { id: "petri", qty: 4 },
+      { id: "balance", qty: 1 }, { id: "cylinder", qty: 1 }, { id: "stopwatch", qty: 1 },
+    ],
     caseStudy: {
       title: "Reuse in action",
       text: "This setup reuses the same Black Box first built for the bubble project, with a new lid insert for the lamp. One box, two research projects, zero new cardboard.",

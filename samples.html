@@ -4,10 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gear Library · {brand}</title>
+  <meta name="description" content="Borrow custom lab gear and standard lab equipment by the week. Add items to your list and send one request.">
+  <meta name="theme-color" content="#0a0e13">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Untitled Lab">
+  <meta property="og:title" content="Gear Library · Untitled Lab">
+  <meta property="og:description" content="Borrow custom lab gear and standard lab equipment by the week. Add items to your list and send one request.">
+  <meta property="og:url" content="https://yue1025.github.io/lab-gear-loop/samples.html">
+  <meta property="og:image" content="https://yue1025.github.io/lab-gear-loop/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Untitled Lab: Built for your experiment. Back for the next one.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=14">
+  <link rel="stylesheet" href="assets/css/style.css?v=16">
 </head>
 <body data-page="samples">
 <main>
@@ -70,17 +85,39 @@
   </figure>
 </div>
 
-<script src="assets/js/data.js?v=14"></script>
-<script src="assets/js/main.js?v=14"></script>
+<script src="assets/js/data.js?v=16"></script>
+<script src="assets/js/main.js?v=16"></script>
 <script>
   const courseTitle = (id) => (COURSES.find((c) => c.id === id) || {}).title;
   const stockTag = (g) => { const s = Gear.stockLabel(g); return `<span class="tag ${s.cls}">${s.text}</span>`; };
+  // Gear buttons add to the borrow list; once added they open the list instead.
   const borrowBtn = (g, small) => {
     const cls = small ? " btn-sm" : "";
-    if (g.stock === 0) return `<a class="btn btn-ghost${cls}" href="request.html?gear=${g.id}">Waitlist</a>`;
-    if (Gear.available(g.id) === 0) return `<a class="btn btn-ghost${cls}" href="request.html?gear=${g.id}">Reserve next</a>`;
-    return `<a class="btn btn-primary${cls}" href="request.html?gear=${g.id}">Borrow</a>`;
+    if (List.has(g.id)) return `<button type="button" class="btn btn-ghost in-list${cls}" data-add="${g.id}" data-open>✓ In list</button>`;
+    if (g.stock === 0) return `<button type="button" class="btn btn-ghost${cls}" data-add="${g.id}">Waitlist</button>`;
+    if (Gear.available(g.id) === 0) return `<button type="button" class="btn btn-ghost${cls}" data-add="${g.id}">Reserve next</button>`;
+    return `<button type="button" class="btn btn-primary${cls}" data-add="${g.id}">Add to list</button>`;
   };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-add]");
+    if (!b) return;
+    if (b.hasAttribute("data-open")) {
+      if (b.closest("#lightbox")) closePhoto();
+      return openList();
+    }
+    const g = Gear.find(b.dataset.add);
+    List.add(g.id, 1);
+    bumpList();
+    toast(g.name + " added to your list.");
+  });
+  // Keep every button in step with the list
+  document.addEventListener("list:change", () => {
+    document.querySelectorAll("[data-add]").forEach((b) => {
+      const g = Gear.find(b.dataset.add), t = document.createElement("div");
+      t.innerHTML = borrowBtn(g, b.classList.contains("btn-sm"));
+      b.replaceWith(t.firstElementChild);
+    });
+  });
 
   // Custom gear
   const el = document.getElementById("samples");
