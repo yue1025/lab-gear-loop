@@ -21,6 +21,7 @@
     '<a class="logo" href="index.html">' + logoSvg + "<span>" + S.brand + "</span></a>" +
     '<nav class="nav-links" aria-label="Main">' +
     links.map(([k, h, t]) => '<a href="' + h + '"' + (k === page ? ' aria-current="page"' : "") + ">" + t + "</a>").join("") +
+    '<a href="mailto:' + S.email + '">Contact</a>' +
     "</nav>" +
     '<a class="btn btn-primary" href="request.html">Start a request</a>' +
     '<button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>' +
@@ -45,15 +46,6 @@
     '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + " " + S.brand + ". A student project for demonstration.</span><span>Requests on this site are simulated and stored only in your browser.</span></div>" +
     "</div>";
   document.body.append(footer);
-
-  // Floating quick actions on the right edge
-  const dock = document.createElement("div");
-  dock.className = "dock";
-  dock.innerHTML =
-    (page === "request" ? "" :
-    '<a href="request.html" aria-label="Start a request"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><span>Request</span></a>') +
-    '<a href="mailto:' + S.email + '" aria-label="Email us"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><span>Contact</span></a>';
-  document.body.append(dock);
 
   // Background glows (decoration only)
   const glow = document.createElement("div");

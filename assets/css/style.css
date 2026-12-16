@@ -430,16 +430,6 @@ details p { margin-top: 12px; color: var(--muted); }
 }
 .lab-img.cover img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
 
-/* ---------- Floating quick actions ---------- */
-.dock { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; gap: 1px; }
-.dock a { width: 48px; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: rgba(20, 28, 38, 0.92); color: var(--text); border: 1px solid var(--line-strong); border-right: 0; backdrop-filter: blur(10px); transition: background-color 0.24s var(--ease), width 0.24s var(--ease); }
-.dock a:first-child { border-top-left-radius: 4px; }
-.dock a:last-child { border-bottom-left-radius: 4px; }
-.dock a:hover { background: var(--brand-fill); color: var(--brand-ink); text-decoration: none; }
-.dock svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
-.dock span { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; }
-@media (max-width: 640px) { .dock { display: none; } }
-
 /* ---------- Home: full-bleed hero slider ---------- */
 .hero-slider { position: relative; height: min(88vh, 800px); min-height: 580px; overflow: hidden; background: #070a0e; }
 .slide { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; opacity: 0; visibility: hidden; transition: opacity 1.4s var(--ease), visibility 0s linear 1.4s; }
@@ -536,3 +526,10 @@ button.zoom:focus-visible { outline: 2px solid var(--brand-text); outline-offset
   .zoom-hint { width: 28px; height: 28px; right: 6px; bottom: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .lightbox, .lb-frame { transition: none; } }
+/* Keep nav items on one line; tighten spacing on mid-size screens */
+.logo span, .nav-links a, .nav .btn { white-space: nowrap; }
+@media (max-width: 1068px) and (min-width: 835px) {
+  .nav-inner { gap: 20px; }
+  .nav-links { gap: 16px; }
+  .nav-links a { font-size: 13px; }
+}
