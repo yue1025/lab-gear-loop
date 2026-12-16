@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body data-page="home">
 <main>
@@ -73,7 +73,7 @@
         <h2 class="h-lg reveal">Built once. Used again and again.</h2>
       </div>
       <div class="grid grid-4 center">
-        <div class="stat reveal"><div class="stat-num film-text"><span data-count="3">3</span></div><div class="stat-label">pieces of gear in the library</div></div>
+        <div class="stat reveal"><div class="stat-num film-text"><span data-count="16" id="stat-items">16</span></div><div class="stat-label">items to borrow, from <span id="stat-min">NT$2</span> a week</div></div>
         <div class="stat reveal" data-delay="80"><div class="stat-num film-text"><span data-count="2">2</span></div><div class="stat-label">research projects served</div></div>
         <div class="stat reveal" data-delay="160"><div class="stat-num film-text"><span data-count="100" data-suffix="%">100%</span></div><div class="stat-label">recycled cardboard bodies</div></div>
         <div class="stat reveal" data-delay="240"><div class="stat-num film-text"><span data-count="4">4</span> wk</div><div class="stat-label">standard loan period</div></div>
@@ -101,9 +101,12 @@
   </section>
 </main>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/data.js?v=4"></script>
+<script src="assets/js/main.js?v=4"></script>
 <script>
+  const total = SAMPLES.length + LAB.length;
+  const si = document.getElementById("stat-items"); si.dataset.count = total; si.textContent = total;
+  document.getElementById("stat-min").textContent = SITE.currency + Math.min(...SAMPLES.concat(LAB).map((g) => g.price));
   const wrap = document.getElementById("course-cards");
   wrap.innerHTML = COURSES.map((c, i) =>
     '<a class="card card-link reveal" data-delay="' + i * 80 + '" href="experiments.html#' + c.id + '">' +

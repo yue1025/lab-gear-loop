@@ -40,7 +40,7 @@
     "<div><h4>" + S.brand + "</h4><p>" + S.tagline + "</p></div>" +
     '<div><h4>Explore</h4><a href="experiments.html">Experiments</a><a href="samples.html">Gear Library</a><a href="how-it-works.html">How It Works</a></div>' +
     '<div><h4>Your requests</h4><a href="request.html">Start a request</a><a href="my-requests.html">My Requests</a><a href="staff.html">Staff view</a></div>' +
-    '<div><h4>Company</h4><a href="about.html">About</a><a href="mailto:' + S.email + '">Contact</a></div>' +
+    '<div><h4>Company</h4><a href="about.html">About</a><a href="mailto:' + S.email + '">Contact</a><a href="credits.html">Photo credits</a></div>' +
     "</div>" +
     '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + " " + S.brand + ". A student project for demonstration.</span><span>Requests on this site are simulated and stored only in your browser.</span></div>" +
     "</div>";
@@ -127,13 +127,14 @@
 
 /* Demo store: requests live in localStorage so the site works with no server. */
 window.Store = (function () {
-  const KEY = "demo-requests-v1";
+  const KEY = "demo-requests-v3";
   const seed = [
     {
       id: "REQ-1027",
       type: "borrow",
       gearId: "black-box",
       title: "Black Box (BX-01)",
+      qty: 1,
       course: "photosynthesis",
       name: "Demo Team A",
       school: "Demo High School",
@@ -146,10 +147,28 @@ window.Store = (function () {
       demo: true,
     },
     {
+      id: "REQ-1029",
+      type: "borrow",
+      gearId: "beaker",
+      title: "Glass Beaker, 100 mL (GL-01)",
+      qty: 6,
+      course: "bubbles",
+      name: "Demo Team C",
+      school: "Demo High School",
+      email: "team-c@example.com",
+      details: "Mixing three bubble solution recipes, two beakers each.",
+      needBy: "2026-12-18",
+      returnBy: "2027-01-15",
+      status: "ready",
+      created: "2026-12-08",
+      demo: true,
+    },
+    {
       id: "REQ-1031",
       type: "custom",
       gearId: "",
       title: "Custom: Pendulum release clamp",
+      qty: 1,
       course: "other",
       name: "Demo Team B",
       school: "Demo High School",
@@ -192,4 +211,36 @@ window.Store = (function () {
     return all();
   }
   return { all, add, update, reset };
+})();
+
+/* Gear helpers: prices, stock and availability (stock minus items reserved or out on loan). */
+window.Gear = (function () {
+  const OUT = ["ready", "in-use"];
+  const all = () => SAMPLES.map((g) => Object.assign({ kind: "custom" }, g)).concat(LAB.map((g) => Object.assign({ kind: "lab", status: "Available" }, g)));
+  const find = (id) => all().find((g) => g.id === id);
+  function onLoan(id) {
+    return Store.all().filter((r) => r.gearId === id && OUT.includes(r.status)).reduce((n, r) => n + (+r.qty || 1), 0);
+  }
+  function available(id) {
+    const g = find(id);
+    return g ? Math.max(0, g.stock - onLoan(id)) : 0;
+  }
+  const price = (n) => SITE.currency + n;
+  const perUnit = (g) => price(g.price) + " / " + SITE.priceUnit;
+  function weeks(from, to) {
+    if (!from || !to) return 0;
+    return Math.max(1, Math.ceil((new Date(to) - new Date(from)) / 864e5 / 7));
+  }
+  function cost(r) {
+    const g = find(r.gearId);
+    if (!g) return null;
+    return g.price * (+r.qty || 1) * weeks(r.needBy, r.returnBy);
+  }
+  function stockLabel(g) {
+    if (g.stock === 0) return { text: "Not yet available", cls: "proto" };
+    const a = available(g.id);
+    if (a === 0) return { text: "Out of stock", cls: "out" };
+    return { text: a + " of " + g.stock + " available", cls: a <= Math.max(1, Math.floor(g.stock * 0.2)) ? "low" : "ok" };
+  }
+  return { all, find, onLoan, available, price, perUnit, weeks, cost, stockLabel };
 })();

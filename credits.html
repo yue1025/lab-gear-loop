@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo Credits · {brand}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+</head>
+<body data-page="credits">
+<main>
+  <section class="page-hero" style="padding-bottom:32px">
+    <div class="container narrow">
+      <p class="eyebrow">Photo credits</p>
+      <h1 class="h-lg">Where our photos come from</h1>
+      <p class="lead">Photos of our custom gear and experiments were taken by our team. Photos of standard lab equipment come from Wikimedia Commons and are used under the licenses below. We resized them, and brightened or cropped the backgrounds of some.</p>
+    </div>
+  </section>
+  <section class="section tight" style="padding-top:0">
+    <div class="container narrow">
+      <ul class="credits-list" id="credits"></ul>
+    </div>
+  </section>
+</main>
+<script src="assets/js/data.js?v=4"></script>
+<script src="assets/js/main.js?v=4"></script>
+<script>
+  document.getElementById("credits").innerHTML = LAB.filter((g) => g.credit).map((g) => `
+    <li>
+      <img src="${g.image}" alt="">
+      <div>
+        <strong>${g.name}</strong>
+        “${esc(g.credit.title)}” by ${esc(g.credit.author)}, ${esc(g.credit.license)}.
+        <a href="${g.credit.source}" target="_blank" rel="noopener">Source</a>
+      </div>
+    </li>`).join("");
+</script>
+</body>
+</html>

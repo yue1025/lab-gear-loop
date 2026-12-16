@@ -7,33 +7,72 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body data-page="samples">
 <main>
   <section class="page-hero">
     <div class="container">
       <p class="eyebrow">Gear Library</p>
-      <h1 class="h-xl">Ready-made. Already tested.</h1>
-      <p class="lead">Every piece here was built for a real student experiment and is ready to borrow. Use one as-is, or as a starting point for a custom request.</p>
+      <h1 class="h-xl">Borrow what you need.<br><span class="grad-text">Return it for the next team.</span></h1>
+      <p class="lead">Custom gear we designed for real student experiments, plus the standard lab equipment that goes with it. Prices are per week, and the stock shown is what's free to borrow right now.</p>
+      <div class="btn-row" style="margin-top:32px">
+        <a class="btn btn-ghost" href="#custom">Custom gear</a>
+        <a class="btn btn-ghost" href="#lab">Standard lab equipment</a>
+      </div>
     </div>
   </section>
-  <section class="section tight" style="padding-top:0">
-    <div class="container grid grid-3" id="samples"></div>
+
+  <section class="section tight" id="custom" style="scroll-margin-top:60px">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Made by us</p>
+          <h2 class="h-lg">Custom gear</h2>
+        </div>
+        <p class="muted">Built for experiments that off-the-shelf equipment can't handle. Each piece has already been used in real student research.</p>
+      </div>
+      <div class="grid grid-3" id="samples"></div>
+    </div>
   </section>
-  <section class="section alt">
+
+  <section class="section alt" id="lab" style="scroll-margin-top:60px">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Everyday essentials</p>
+          <h2 class="h-lg">Standard lab equipment</h2>
+        </div>
+        <p class="muted">The basics most experiments need. Borrow them with your custom gear so your setup is complete.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
+      <div class="grid grid-4" id="lab-grid"></div>
+      <p class="demo-note">Equipment photos: Wikimedia Commons. <a href="credits.html">See photo credits</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container narrow center stack">
       <h2 class="h-lg reveal">Need something slightly different?</h2>
-      <p class="lead reveal">Bigger, smaller, a different port, a new insert. Most custom requests start from a piece in this library.</p>
+      <p class="lead reveal">Bigger, smaller, a different port, a new insert. Most custom requests start from a piece in this library. Custom builds are quoted after review.</p>
       <div class="btn-row reveal"><a class="btn btn-primary" href="request.html?type=custom">Request custom gear</a></div>
     </div>
   </section>
 </main>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/data.js?v=4"></script>
+<script src="assets/js/main.js?v=4"></script>
 <script>
   const courseTitle = (id) => (COURSES.find((c) => c.id === id) || {}).title;
+  const stockTag = (g) => { const s = Gear.stockLabel(g); return `<span class="tag ${s.cls}">${s.text}</span>`; };
+  const borrowBtn = (g, small) => {
+    const cls = small ? " btn-sm" : "";
+    if (g.stock === 0) return `<a class="btn btn-ghost${cls}" href="request.html?gear=${g.id}">Waitlist</a>`;
+    if (Gear.available(g.id) === 0) return `<a class="btn btn-ghost${cls}" href="request.html?gear=${g.id}">Reserve next</a>`;
+    return `<a class="btn btn-primary${cls}" href="request.html?gear=${g.id}">Borrow</a>`;
+  };
+
+  // Custom gear
   const el = document.getElementById("samples");
   el.innerHTML = SAMPLES.map((s, i) => `
     <article class="card sample-card reveal" id="${s.id}" data-delay="${i * 80}">
@@ -41,20 +80,50 @@
         ${s.image ? `<img src="${s.image}" alt="${s.name}">` : `<div class="center"><svg class="placeholder-mark" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="10" y="14" width="52" height="44" rx="4"/><path d="M10 26h52M10 38h52M10 50h52" stroke-dasharray="3 3"/></svg>Photo coming soon</div>`}
       </div>
       <div class="sample-body">
-        <div class="tag-row"><span class="tag ${s.status === "Available" ? "ok" : "proto"}">${s.status}</span><span class="code">${s.code}</span></div>
+        <div class="tag-row">${stockTag(s)}<span class="code">${s.code}</span></div>
         <h3 class="h-md">${s.name}</h3>
         <p>${s.description}</p>
         <table class="specs">${s.specs.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}
           <tr><td>Used in</td><td>${s.usedIn.map((c) => `<a href="experiments.html#${c}">${courseTitle(c)}</a>`).join(", ")}</td></tr>
           <tr><td>Times reused</td><td>${s.loops === 0 ? "New" : s.loops + " project" + (s.loops > 1 ? "s" : "")}</td></tr>
+          <tr><td>In stock</td><td>${s.stock === 0 ? "Prototype only" : s.stock + " units"}</td></tr>
         </table>
-        <div class="btn-row">
-          ${s.status === "Available"
-            ? `<a class="btn btn-primary" href="request.html?gear=${s.id}">Borrow this</a>`
-            : `<a class="btn btn-ghost" href="request.html?gear=${s.id}">Join the waitlist</a>`}
+        <div class="price-row">
+          <div class="price"><strong>${Gear.price(s.price)}</strong> / ${SITE.priceUnit}</div>
+          ${borrowBtn(s)}
         </div>
       </div>
     </article>`).join("");
+
+  // Standard lab equipment
+  const cats = ["All"].concat([...new Set(LAB.map((g) => g.category))]);
+  const chips = document.getElementById("chips");
+  const grid = document.getElementById("lab-grid");
+  chips.innerHTML = cats.map((c, i) => `<button class="chip" aria-pressed="${i === 0}" data-cat="${c}">${c}</button>`).join("");
+  function renderLab(cat) {
+    grid.innerHTML = LAB.filter((g) => cat === "All" || g.category === cat).map((g, i) => `
+      <article class="card lab-card reveal" id="${g.id}" data-delay="${(i % 4) * 60}">
+        <div class="lab-img ${g.fit === "cover" ? "cover" : ""}"><img src="${g.image}" alt="${g.name}" loading="lazy"></div>
+        <div class="lab-body">
+          <div class="tag-row">${stockTag(g)}</div>
+          <h3>${g.name}</h3>
+          <p>${g.short}</p>
+          <div class="price-row">
+            <div class="price"><strong>${Gear.price(g.price)}</strong> / ${SITE.priceUnit}</div>
+            ${borrowBtn(g, true)}
+          </div>
+          <span class="code">${g.code}</span>
+        </div>
+      </article>`).join("");
+    observeReveal(grid);
+  }
+  chips.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    chips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
+    renderLab(b.dataset.cat);
+  });
+  renderLab("All");
   observeReveal(el);
   if (location.hash) setTimeout(() => document.querySelector(location.hash)?.scrollIntoView({ block: "start" }), 50);
 </script>

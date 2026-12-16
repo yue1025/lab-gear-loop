@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body data-page="requests">
 <main>
@@ -23,8 +23,8 @@
   </section>
 </main>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/data.js?v=4"></script>
+<script src="assets/js/main.js?v=4"></script>
 <script>
   const list = document.getElementById("list");
   const newId = new URLSearchParams(location.search).get("new");
@@ -47,6 +47,7 @@
             <div class="tag-row" style="margin-bottom:8px"><span class="code">${r.id}</span>${r.id === newId ? '<span class="tag ok">Just submitted</span>' : ""}${r.demo ? '<span class="tag">Sample</span>' : ""}</div>
             <h3>${esc(r.title)}</h3>
             <p class="muted" style="font-size:15px;margin-top:4px">${esc(r.name)} · ${esc(r.school)}</p>
+            <p class="muted" style="font-size:15px;margin-top:4px">Qty ${+r.qty || 1} · ${Gear.cost(r) == null ? "Quote after review" : "Est. " + Gear.price(Gear.cost(r))}</p>
           </div>
           <div class="muted order-dates">Need by <strong style="color:var(--text)">${r.needBy}</strong><br>Return by <strong style="color:var(--text)">${r.returnBy}</strong></div>
         </div>

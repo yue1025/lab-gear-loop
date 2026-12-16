@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body data-page="request">
 <main>
@@ -27,7 +27,7 @@
         <fieldset class="form-step" data-step="0" style="border:0;padding:0;margin:0">
           <legend class="h-md" style="margin-bottom:24px">What do you need?</legend>
           <div class="choice-grid field">
-            <div class="choice"><input type="radio" name="type" id="t-borrow" value="borrow" checked><label for="t-borrow"><strong>Borrow from the library</strong><span>Ready-made gear we've already built.</span></label></div>
+            <div class="choice"><input type="radio" name="type" id="t-borrow" value="borrow" checked><label for="t-borrow"><strong>Borrow from the library</strong><span>Our custom gear or standard lab equipment.</span></label></div>
             <div class="choice"><input type="radio" name="type" id="t-custom" value="custom"><label for="t-custom"><strong>Custom build</strong><span>Something that doesn't exist yet.</span></label></div>
           </div>
           <div class="field">
@@ -37,6 +37,10 @@
           <div class="field" id="gear-field">
             <label for="gear">Which gear?</label>
             <select id="gear" name="gear"></select>
+          </div>
+          <div class="field-row" id="borrow-qty">
+            <div class="field"><label for="bqty">Quantity</label><input type="number" id="bqty" min="1" value="1"><div class="stock-hint" id="stock-hint"></div></div>
+            <div class="field"><span class="label">Price</span><div id="unit-price" style="padding:12px 0;font-size:17px"></div></div>
           </div>
         </fieldset>
 
@@ -51,9 +55,9 @@
             <textarea id="details" name="details" placeholder="e.g. We time how fast leaf disks float under different light intensities. We need to change the light in equal steps without moving the lamp."></textarea>
             <div class="hint">The more specific, the better: sizes, materials, what it holds, what it must block.</div>
           </div>
-          <div class="field-row">
+          <div class="field-row" id="custom-row">
             <div class="field"><label for="size">Approximate size (optional)</label><input type="text" id="size" name="size" placeholder="e.g. 40 × 30 × 50 cm"></div>
-            <div class="field"><label for="qty">Quantity</label><input type="number" id="qty" name="qty" min="1" max="10" value="1"></div>
+            <div class="field" id="custom-qty"><label for="qty">Quantity</label><input type="number" id="qty" name="qty" min="1" max="10" value="1"></div>
           </div>
           <div class="field">
             <label for="sketch">Sketch or photo (optional)</label>
@@ -79,6 +83,8 @@
         <div class="form-step" data-step="3" hidden>
           <h2 class="h-md" style="margin-bottom:24px">Review your request</h2>
           <dl class="review-list" id="review"></dl>
+          <div class="cost-box" id="cost"></div>
+          <p class="hint muted" style="font-size:13px;margin-top:8px">Estimated rental. Demo only: no payment is taken.</p>
           <label style="display:flex;gap:10px;margin-top:24px;font-size:15px;align-items:flex-start"><input type="checkbox" id="agree" style="margin-top:4px"> <span>I'll return the gear by the return date so it can be reused. <a href="how-it-works.html" target="_blank">Read the terms</a></span></label>
         </div>
 
@@ -92,8 +98,8 @@
   </section>
 </main>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/data.js?v=4"></script>
+<script src="assets/js/main.js?v=4"></script>
 <script>
   const form = document.getElementById("form");
   const steps = [...form.querySelectorAll(".form-step")];
@@ -103,26 +109,52 @@
   let step = 0;
 
   $("course").innerHTML = COURSES.map((c) => `<option value="${c.id}">${c.title} (${c.subtitle})</option>`).join("") + '<option value="other">Other topic</option>';
+  const opt = (g) => {
+    const a = Gear.available(g.id);
+    const note = g.stock === 0 ? "not yet available" : a === 0 ? "out of stock" : a + " available";
+    return `<option value="${g.id}">${g.name} · ${Gear.perUnit(g)} · ${note}</option>`;
+  };
   function fillGear() {
     const c = $("course").value;
-    const list = SAMPLES.filter((s) => c === "other" || s.usedIn.includes(c));
-    $("gear").innerHTML = (list.length ? list : SAMPLES).map((s) => `<option value="${s.id}">${s.name} (${s.code})${s.status !== "Available" ? " · " + s.status : ""}</option>`).join("");
+    const custom = SAMPLES.filter((s) => c === "other" || s.usedIn.includes(c));
+    const keep = $("gear").value;
+    $("gear").innerHTML =
+      `<optgroup label="Custom gear">${(custom.length ? custom : SAMPLES).map(opt).join("")}</optgroup>` +
+      `<optgroup label="Standard lab equipment">${LAB.map(opt).join("")}</optgroup>`;
+    if (keep && [...$("gear").options].some((o) => o.value === keep)) $("gear").value = keep;
+    syncStock();
+  }
+  function syncStock() {
+    const g = Gear.find($("gear").value);
+    if (!g) return;
+    const a = Gear.available(g.id);
+    $("bqty").max = Math.max(1, g.stock);
+    $("unit-price").innerHTML = `<strong>${Gear.price(g.price)}</strong> <span class="muted">per item, per ${SITE.priceUnit}</span>`;
+    const hint = $("stock-hint");
+    const q = +$("bqty").value || 1;
+    if (g.stock === 0) { hint.textContent = "Prototype: your request joins the waitlist."; hint.className = "stock-hint warn"; }
+    else if (q > a) { hint.textContent = `Only ${a} of ${g.stock} free right now. Extra items join the waitlist.`; hint.className = "stock-hint warn"; }
+    else { hint.textContent = `${a} of ${g.stock} available`; hint.className = "stock-hint"; }
   }
   const type = () => form.type.value;
   function syncType() {
     $("gear-field").hidden = type() !== "borrow";
+    $("borrow-qty").hidden = type() !== "borrow";
+    $("custom-row").hidden = type() !== "custom";
     $("title-field").hidden = type() !== "custom";
   }
 
   // Pre-fill from links like request.html?gear=black-box or ?course=bubbles or ?type=custom
   if (params.get("type") === "custom") $("t-custom").checked = true;
-  const g = SAMPLES.find((s) => s.id === params.get("gear"));
+  const g = Gear.find(params.get("gear"));
   if (params.get("course")) $("course").value = params.get("course");
-  if (g) $("course").value = g.usedIn[0];
+  if (g && g.usedIn) $("course").value = g.usedIn[0];
   fillGear();
-  if (g) $("gear").value = g.id;
+  if (g) { $("gear").value = g.id; syncStock(); }
   syncType();
   $("course").addEventListener("change", fillGear);
+  $("gear").addEventListener("change", syncStock);
+  $("bqty").addEventListener("input", syncStock);
   form.addEventListener("change", (e) => { if (e.target.name === "type") syncType(); });
 
   const iso = (d) => d.toISOString().slice(0, 10);
@@ -144,6 +176,11 @@
 
   function validate() {
     const v = (id) => $(id).value.trim();
+    if (step === 0 && type() === "borrow") {
+      const gg = Gear.find(v("gear")), q = +v("bqty");
+      if (!Number.isInteger(q) || q < 1) return "Please enter a quantity of at least 1.";
+      if (gg.stock > 0 && q > gg.stock) return `We only have ${gg.stock} in total. Please lower the quantity.`;
+    }
     if (step === 1) {
       if (type() === "custom" && !v("title")) return "Please give the gear a name.";
       if (v("details").length < 15) return "Please describe your experiment in a sentence or two.";
@@ -159,7 +196,7 @@
   }
 
   function data() {
-    const gear = SAMPLES.find((s) => s.id === $("gear").value);
+    const gear = Gear.find($("gear").value);
     const course = $("course").value;
     return {
       type: type(),
@@ -168,7 +205,7 @@
       course,
       details: $("details").value.trim(),
       size: $("size").value.trim(),
-      qty: $("qty").value,
+      qty: type() === "borrow" ? $("bqty").value : $("qty").value,
       sketch: $("sketch").files[0]?.name || "",
       name: $("name").value.trim(),
       school: $("school").value.trim(),
@@ -186,13 +223,21 @@
       ["Gear", d.title],
       ["Course topic", courseName],
       ["Experiment", d.details],
-      ["Size / quantity", (d.size || "Not specified") + " · " + d.qty],
+      ["Quantity", d.qty],
+      ...(d.type === "custom" ? [["Size", d.size || "Not specified"]] : []),
       ["Sketch", d.sketch || "None"],
       ["Team", d.name + ", " + d.school],
       ["Email", d.email],
       ["Dates", d.needBy + " → " + d.returnBy],
     ];
     $("review").innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+    const box = $("cost");
+    if (d.type === "borrow") {
+      const gg = Gear.find(d.gearId), w = Gear.weeks(d.needBy, d.returnBy);
+      box.innerHTML = `<span>${Gear.price(gg.price)} × ${d.qty} item${d.qty > 1 ? "s" : ""} × ${w} week${w > 1 ? "s" : ""}</span><strong>${Gear.price(Gear.cost(d))}</strong>`;
+    } else {
+      box.innerHTML = `<span>Custom builds are quoted after we review your request.</span><strong>Quote</strong>`;
+    }
   }
 
   function show(n, scroll = true) {

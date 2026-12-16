@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body data-page="staff">
 <main>
@@ -24,8 +24,16 @@
       <div class="grid grid-4" id="stats" style="margin-bottom:32px"></div>
       <div class="table-wrap">
         <table class="data">
-          <thead><tr><th>ID</th><th>Gear</th><th>Type</th><th>Team</th><th>Need by</th><th>Return by</th><th>Status</th></tr></thead>
+          <thead><tr><th>ID</th><th>Gear</th><th>Qty</th><th>Est. cost</th><th>Team</th><th>Need by</th><th>Return by</th><th>Status</th></tr></thead>
           <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <h2 class="h-md" style="margin:56px 0 8px">Inventory</h2>
+      <p class="muted" style="margin-bottom:20px;font-size:15px">Items marked "Ready for pickup" or "In use" count as out. Change a status above and the stock updates here and in the Gear Library.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Code</th><th>Item</th><th>Section</th><th>Price</th><th>Stock</th><th>Out</th><th>Available</th><th></th></tr></thead>
+          <tbody id="inv"></tbody>
         </table>
       </div>
       <div class="btn-row" style="margin-top:24px"><button class="btn btn-ghost" id="reset">Reset demo data</button></div>
@@ -33,8 +41,8 @@
   </section>
 </main>
 
-<script src="assets/js/data.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/data.js?v=4"></script>
+<script src="assets/js/main.js?v=4"></script>
 <script>
   const rows = document.getElementById("rows");
   const stats = document.getElementById("stats");
@@ -50,13 +58,18 @@
     rows.innerHTML = reqs.map((r) => `
       <tr>
         <td class="code">${r.id}</td>
-        <td><strong>${esc(r.title)}</strong></td>
-        <td>${r.type === "borrow" ? "Borrow" : "Custom"}</td>
+        <td><strong>${esc(r.title)}</strong><br><span class="muted">${r.type === "borrow" ? "Borrow" : "Custom build"}</span></td>
+        <td>${+r.qty || 1}</td>
+        <td>${Gear.cost(r) == null ? '<span class="muted">Quote</span>' : Gear.price(Gear.cost(r))}</td>
         <td>${esc(r.name)}<br><span class="muted">${esc(r.school)}</span></td>
         <td>${r.needBy}</td>
         <td>${r.returnBy}</td>
         <td><select data-id="${r.id}" aria-label="Status for ${r.id}">${STATUSES.map((s) => `<option value="${s.key}" ${s.key === r.status ? "selected" : ""}>${s.label}</option>`).join("")}</select></td>
       </tr>`).join("");
+    document.getElementById("inv").innerHTML = Gear.all().map((g) => {
+      const out = Gear.onLoan(g.id), a = Gear.available(g.id), pct = g.stock ? Math.round((a / g.stock) * 100) : 0;
+      return `<tr><td class="code">${g.code}</td><td><strong>${g.name}</strong></td><td>${g.kind === "custom" ? "Custom" : "Standard"}</td><td>${Gear.perUnit(g)}</td><td>${g.stock}</td><td>${out}</td><td>${a}</td><td><div class="bar"><i style="width:${pct}%"></i></div></td></tr>`;
+    }).join("");
   }
   rows.addEventListener("change", (e) => {
     if (!e.target.matches("select")) return;
