@@ -4,7 +4,7 @@
   const page = document.body.dataset.page || "";
 
   const logoSvg =
-    '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#5eb3e4" stroke-width="2"/><path d="M24.5 6.5l3 6.5-7 .5" fill="none" stroke="#5eb3e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#3d7fd9" stroke-width="2"/><path d="M24.5 6.5l3 6.5-7 .5" fill="none" stroke="#3d7fd9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   const links = [
     ["experiments", "experiments.html", "Experiments"],
