@@ -6,8 +6,8 @@
   <title>Gear Library · {brand}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
 </head>
 <body data-page="samples">
 <main>
@@ -53,15 +53,15 @@
 
   <section class="section">
     <div class="container narrow center stack">
-      <h2 class="h-lg reveal">Need something slightly different?</h2>
+      <h2 class="h-lg reveal">Need something <em>slightly different?</em></h2>
       <p class="lead reveal">Bigger, smaller, a different port, a new insert. Most custom requests start from a piece in this library. Custom builds are quoted after review.</p>
       <div class="btn-row reveal"><a class="btn btn-primary" href="request.html?type=custom">Request custom gear</a></div>
     </div>
   </section>
 </main>
 
-<script src="assets/js/data.js?v=7"></script>
-<script src="assets/js/main.js?v=7"></script>
+<script src="assets/js/data.js?v=8"></script>
+<script src="assets/js/main.js?v=8"></script>
 <script>
   const courseTitle = (id) => (COURSES.find((c) => c.id === id) || {}).title;
   const stockTag = (g) => { const s = Gear.stockLabel(g); return `<span class="tag ${s.cls}">${s.text}</span>`; };
