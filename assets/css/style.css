@@ -489,3 +489,50 @@ a.photo-card:hover { transform: none; }
 @media (max-width: 640px) { .lab-body .tag { font-family: var(--font); white-space: nowrap; } }
 /* Photo backgrounds need a slightly lighter blue to stay legible */
 .slide-content em { color: var(--brand-hover); }
+
+/* ---------- Gear photo zoom ---------- */
+button.zoom { display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: zoom-in; position: relative; }
+button.lab-img.zoom { width: auto; height: auto; background: var(--tile); }
+.zoom-hint { position: absolute; right: 10px; bottom: 10px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(10, 14, 19, 0.7); color: var(--text); opacity: 0; transform: scale(0.9); transition: opacity 0.24s var(--ease), transform 0.24s var(--ease); }
+.zoom-hint svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+button.zoom:hover .zoom-hint, button.zoom:focus-visible .zoom-hint { opacity: 1; transform: none; }
+button.zoom:focus-visible { outline: 2px solid var(--brand-text); outline-offset: 2px; }
+@media (hover: none) { .zoom-hint { opacity: 0.85; transform: none; } }
+
+.lightbox { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 64px 80px; background: rgba(5, 8, 12, 0.9); backdrop-filter: blur(8px); opacity: 0; transition: opacity 0.2s var(--ease); }
+.lightbox.open { opacity: 1; }
+.lb-figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; height: 100%; justify-content: center; }
+.lb-frame { border-radius: var(--radius); overflow: hidden; display: grid; place-items: center; max-width: min(100%, 960px); transform: scale(0.97); transition: transform 0.25s var(--ease); }
+.lightbox.open .lb-frame { transform: none; }
+.lb-frame img { max-width: 100%; max-height: calc(100vh - 260px); width: auto; height: auto; object-fit: contain; }
+.lb-frame.tile { background: var(--tile); padding: 32px; }
+.lb-frame.tile img { mix-blend-mode: multiply; max-height: calc(100vh - 324px); }
+.lb-frame.stage { background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(228, 235, 242, 0.1), transparent 70%), var(--surface); padding: 32px; }
+.lb-frame.stage img { max-height: calc(100vh - 324px); filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.6)); }
+.lb-caption { width: min(100%, 960px); display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.lb-name { display: block; font-size: 20px; font-weight: 600; margin-top: 8px; }
+.lb-credit { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+.lb-side { display: flex; align-items: center; gap: 16px; }
+.lb-count { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+.lb-close, .lb-nav { position: absolute; border: 0; background: rgba(228, 235, 242, 0.08); color: var(--text); border-radius: 50%; display: grid; place-items: center; cursor: pointer; transition: background-color 0.2s var(--ease); }
+.lb-close:hover, .lb-nav:hover { background: rgba(228, 235, 242, 0.18); }
+.lb-close svg, .lb-nav svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lb-close { top: 18px; right: 18px; width: 44px; height: 44px; }
+.lb-close svg { width: 20px; height: 20px; }
+.lb-nav { top: 50%; transform: translateY(-50%); width: 48px; height: 48px; }
+.lb-nav svg { width: 24px; height: 24px; }
+.lb-prev { left: 18px; }
+.lb-next { right: 18px; }
+.lb-nav[hidden] { display: none; }
+@media (max-width: 640px) {
+  .lightbox { padding: 64px 16px 24px; }
+  .lb-nav { top: auto; bottom: 18px; transform: none; width: 44px; height: 44px; }
+  .lb-prev { left: 16px; } .lb-next { right: 16px; }
+  .lb-frame img { max-height: calc(100vh - 320px); }
+  .lb-frame.tile, .lb-frame.stage { padding: 18px; }
+  .lb-frame.tile img, .lb-frame.stage img { max-height: calc(100vh - 356px); }
+  .lb-caption { padding-bottom: 60px; }
+  .lb-side { width: 100%; justify-content: space-between; }
+  .zoom-hint { width: 28px; height: 28px; right: 6px; bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .lightbox, .lb-frame { transition: none; } }

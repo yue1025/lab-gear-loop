@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=11">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
 </head>
 <body data-page="samples">
 <main>
@@ -60,8 +60,18 @@
   </section>
 </main>
 
-<script src="assets/js/data.js?v=11"></script>
-<script src="assets/js/main.js?v=11"></script>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button type="button" class="lb-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="lb-nav lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="lb-nav lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <figure class="lb-figure">
+    <div class="lb-frame"><img alt=""></div>
+    <figcaption class="lb-caption"></figcaption>
+  </figure>
+</div>
+
+<script src="assets/js/data.js?v=12"></script>
+<script src="assets/js/main.js?v=12"></script>
 <script>
   const courseTitle = (id) => (COURSES.find((c) => c.id === id) || {}).title;
   const stockTag = (g) => { const s = Gear.stockLabel(g); return `<span class="tag ${s.cls}">${s.text}</span>`; };
@@ -77,7 +87,7 @@
   el.innerHTML = SAMPLES.map((s, i) => `
     <article class="card sample-card reveal" id="${s.id}" data-delay="${i * 80}">
       <div class="sample-img ${s.image ? "" : "placeholder"}">
-        ${s.image ? `<img src="${s.image}" alt="${s.name}">` : `<div class="center"><svg class="placeholder-mark" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="10" y="14" width="52" height="44" rx="4"/><path d="M10 26h52M10 38h52M10 50h52" stroke-dasharray="3 3"/></svg>Photo coming soon</div>`}
+        ${s.image ? `<button type="button" class="zoom" data-zoom="${s.id}" aria-label="Enlarge photo of ${s.name}"><img src="${s.image}" alt="${s.name}"><span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span></button>` : `<div class="center"><svg class="placeholder-mark" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="10" y="14" width="52" height="44" rx="4"/><path d="M10 26h52M10 38h52M10 50h52" stroke-dasharray="3 3"/></svg>Photo coming soon</div>`}
       </div>
       <div class="sample-body">
         <div class="tag-row">${stockTag(s)}<span class="code">${s.code}</span></div>
@@ -103,7 +113,7 @@
   function renderLab(cat) {
     grid.innerHTML = LAB.filter((g) => cat === "All" || g.category === cat).map((g, i) => `
       <article class="card lab-card reveal" id="${g.id}" data-delay="${(i % 4) * 60}">
-        <div class="lab-img ${g.fit === "cover" ? "cover" : ""}"><img src="${g.image}" alt="${g.name}" loading="lazy"></div>
+        <button type="button" class="lab-img zoom ${g.fit === "cover" ? "cover" : ""}" data-zoom="${g.id}" aria-label="Enlarge photo of ${g.name}"><img src="${g.image}" alt="${g.name}" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg></span></button>
         <div class="lab-body">
           <div class="tag-row">${stockTag(g)}</div>
           <h3>${g.name}</h3>
@@ -125,6 +135,61 @@
   });
   renderLab("All");
   observeReveal(el);
+
+  // Photo viewer: click any gear photo to see it larger; arrows and Esc work too
+  const lb = document.getElementById("lightbox");
+  const lbFrame = lb.querySelector(".lb-frame"), lbImg = lbFrame.querySelector("img"), lbCap = lb.querySelector(".lb-caption");
+  let lbList = [], lbIndex = 0, lbReturn = null;
+  const findGear = (id) => SAMPLES.find((g) => g.id === id) || LAB.find((g) => g.id === id);
+  function showPhoto(i) {
+    lbIndex = (i + lbList.length) % lbList.length;
+    const g = findGear(lbList[lbIndex]);
+    const isLab = LAB.includes(g);
+    lbFrame.className = "lb-frame " + (isLab ? (g.fit === "cover" ? "photo" : "tile") : "stage");
+    lbImg.src = g.image; lbImg.alt = g.name;
+    const st = Gear.stockLabel(g);
+    lbCap.innerHTML = `
+      <div><div class="tag-row"><span class="tag ${st.cls}">${st.text}</span><span class="code">${g.code}</span></div>
+      <strong class="lb-name">${g.name}</strong>
+      ${g.credit ? `<span class="lb-credit">Photo: ${esc(g.credit.author)}, ${esc(g.credit.license)} · <a href="${g.credit.source}" target="_blank" rel="noopener">Source</a></span>` : ""}</div>
+      <div class="lb-side"><span class="price"><strong>${Gear.price(g.price)}</strong> / ${SITE.priceUnit}</span>${borrowBtn(g, true)}<span class="lb-count">${lbIndex + 1} / ${lbList.length}</span></div>`;
+    lb.querySelectorAll(".lb-nav").forEach((b) => (b.hidden = lbList.length < 2));
+  }
+  function openPhoto(id, trigger) {
+    lbList = [...document.querySelectorAll("[data-zoom]")].map((b) => b.dataset.zoom);
+    lbReturn = trigger;
+    showPhoto(lbList.indexOf(id));
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => lb.classList.add("open"));
+    lb.querySelector(".lb-close").focus();
+  }
+  function closePhoto() {
+    lb.classList.remove("open");
+    document.body.style.overflow = "";
+    setTimeout(() => { lb.hidden = true; }, 200);
+    if (lbReturn) lbReturn.focus();
+  }
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-zoom]");
+    if (t) openPhoto(t.dataset.zoom, t);
+  });
+  lb.querySelector(".lb-close").addEventListener("click", closePhoto);
+  lb.querySelector(".lb-prev").addEventListener("click", () => showPhoto(lbIndex - 1));
+  lb.querySelector(".lb-next").addEventListener("click", () => showPhoto(lbIndex + 1));
+  lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb-figure")) closePhoto(); });
+  document.addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") closePhoto();
+    else if (e.key === "ArrowLeft") showPhoto(lbIndex - 1);
+    else if (e.key === "ArrowRight") showPhoto(lbIndex + 1);
+    else if (e.key === "Tab") {
+      const f = [...lb.querySelectorAll("button:not([hidden]), a[href]")];
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
   if (location.hash) setTimeout(() => document.querySelector(location.hash)?.scrollIntoView({ block: "start" }), 50);
 </script>
 </body>
