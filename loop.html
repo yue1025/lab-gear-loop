@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Loop · {brand}</title>
+  <meta name="description" content="How a lab gear company runs on the circular economy: design, make, lend, return, repair and recover, with every piece tracked.">
+  <meta name="theme-color" content="#0a0e13">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Untitled Lab">
+  <meta property="og:title" content="Our Loop · Untitled Lab">
+  <meta property="og:description" content="How a lab gear company runs on the circular economy: design, make, lend, return, repair and recover, with every piece tracked.">
+  <meta property="og:url" content="https://yue1025.github.io/lab-gear-loop/loop.html">
+  <meta property="og:image" content="https://yue1025.github.io/lab-gear-loop/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Untitled Lab: Built for your experiment. Back for the next one.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=19">
+</head>
+<body data-page="loop">
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Our loop · Circular economy</p>
+      <h1 class="h-xl">We don't sell lab gear.<br><em>We keep it in the loop.</em></h1>
+      <p class="lead">Most school lab gear is bought, used for a few weeks and forgotten. We run the opposite way: <strong>we own every piece, lend it out, take it back, repair it and lend it again.</strong> When something finally can't be fixed, its parts and materials go into the next build.</p>
+    </div>
+  </section>
+
+  <!-- The loop -->
+  <section class="section tight">
+    <div class="container cx-loop">
+      <div class="cx-diagram reveal">
+        <svg id="loop-svg" viewBox="0 0 560 560" role="img" aria-labelledby="loop-title loop-desc">
+          <title id="loop-title">Our circular loop</title>
+          <desc id="loop-desc">Six steps in a circle: design, make, lend, return and check, repair and upgrade, recover. Most gear goes from repair straight back to lending. Recovered parts feed the next design.</desc>
+        </svg>
+      </div>
+      <ol class="cx-steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <!-- Business model -->
+  <section class="section alt">
+    <div class="container">
+      <div class="cx-head reveal">
+        <p class="eyebrow">Business model</p>
+        <h2 class="h-lg">Product as a service: <em>you pay for use, not ownership.</em></h2>
+        <p class="lead" style="margin-top:16px">Because we keep ownership, every extra loan a piece survives is extra income. So the most profitable thing we can do is build gear that lasts, is easy to repair and can be upgraded. Profit and waste reduction point the same way.</p>
+      </div>
+      <div class="cx-compare reveal">
+        <div class="cx-row cx-row-head"><span></span><span>The linear way</span><span>Our loop</span></div>
+        <div class="cx-row"><span>Who owns the gear</span><span>Each school or team</span><span>We do, for its whole life</span></div>
+        <div class="cx-row"><span>What teams pay for</span><span>Buying it once, up front</span><span>A weekly fee while they use it</span></div>
+        <div class="cx-row"><span>After the project</span><span>Storeroom or bin</span><span>Returned, checked, lent to the next team</span></div>
+        <div class="cx-row"><span>When it wears out</span><span>Buy a new one</span><span>Repair, refurbish or upgrade</span></div>
+        <div class="cx-row"><span>End of life</span><span>Landfill</span><span>Parts reused, materials recycled</span></div>
+        <div class="cx-row"><span>How the seller earns more</span><span>Sell more new gear</span><span>Make each piece last more loops</span></div>
+      </div>
+      <div class="cx-example reveal" id="example"></div>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section class="section">
+    <div class="container">
+      <div class="cx-head reveal">
+        <p class="eyebrow">Principles</p>
+        <h2 class="h-lg">Three circular economy principles, <em>in practice.</em></h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card cx-principle reveal"><span class="cx-num">1</span><h3>Eliminate waste and pollution</h3><p>Gear is designed to come apart, so nothing is thrown away just because one part broke. Consumables stay with teams; only reusable parts circulate.</p></div>
+        <div class="card cx-principle reveal" data-delay="80"><span class="cx-num">2</span><h3>Circulate products and materials</h3><p>Every piece is lent again and again, then repaired, upgraded or taken apart for parts. Each gear passport shows how many loops it has done.</p></div>
+        <div class="card cx-principle reveal" data-delay="160"><span class="cx-num">3</span><h3>Regenerate nature</h3><p>We build from recycled cardboard and paper before any new plastic. Cardboard that's worn out goes back to paper recycling, where it becomes fibre again.</p></div>
+      </div>
+      <p class="cx-source reveal">Principles as defined by the <a href="https://www.ellenmacarthurfoundation.org/topics/circular-economy-introduction/overview" target="_blank" rel="noopener">Ellen MacArthur Foundation</a>.</p>
+    </div>
+  </section>
+
+  <!-- Buy vs borrow -->
+  <section class="section alt">
+    <div class="container">
+      <div class="cx-head reveal" style="margin-bottom:32px">
+        <p class="eyebrow">Buy or borrow?</p>
+        <h2 class="h-lg">One team, one project. <em>Two very different outcomes.</em></h2>
+        <p class="lead" style="margin-top:16px">A starter kit for one research project, bought new versus borrowed from us for a standard four-week loan.</p>
+      </div>
+      <div class="chips reveal" id="kit-chips" role="group" aria-label="Choose a project"></div>
+      <div class="cx-buy reveal" id="buy"></div>
+    </div>
+  </section>
+
+  <!-- Impact -->
+  <section class="section" id="impact">
+    <div class="container">
+      <div class="center stack" style="margin-bottom:56px">
+        <p class="eyebrow reveal">Circular impact so far</p>
+        <h2 class="h-lg reveal">Every loan is <em>one less thing made.</em></h2>
+      </div>
+      <div class="grid grid-4 center">
+        <div class="stat reveal"><div class="stat-num film-text"><span data-count="0" data-impact="lent">0</span></div><div class="stat-label">times our gear has gone out on loan</div></div>
+        <div class="stat reveal" data-delay="80"><div class="stat-num film-text"><span data-count="0" data-impact="perPiece" data-suffix="×">0</span></div><div class="stat-label">uses per piece, on average</div></div>
+        <div class="stat reveal" data-delay="160"><div class="stat-num film-text"><span data-count="0" data-impact="kg" data-suffix=" kg">0</span></div><div class="stat-label">of new gear nobody had to buy</div></div>
+        <div class="stat reveal" data-delay="240"><div class="stat-num film-text"><span data-count="0" data-impact="saved" data-prefix="NT$">0</span></div><div class="stat-label">saved by students vs. buying new</div></div>
+      </div>
+      <div class="card cx-method reveal">
+        <h3>How we count</h3>
+        <ul>
+          <li><strong>Times lent</strong> adds up every piece that has gone out, from each item's gear passport plus requests on this site that are out on loan or returned.</li>
+          <li><strong>Uses per piece</strong> is times lent divided by the pieces we own.</li>
+          <li><strong>New gear nobody had to buy</strong>: every loan beyond our own stock would otherwise have been a new purchase. We multiply those loans by each item's weight.</li>
+          <li><strong>Saved by students</strong> is the price of buying each item new, minus a four-week rental, for every loan.</li>
+        </ul>
+        <p class="muted" style="font-size:14px;margin-top:14px">These are estimates from sample data for this demo. Mark a request as “In use” or “Returned” in the <a href="staff.html">staff view</a> and the numbers grow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="container center stack">
+      <h2 class="h-lg reveal">See the loop <em>on every piece.</em></h2>
+      <p class="lead reveal">Each item in the Gear Library has a passport: how often it's been lent, its repairs, and what happens at the end of its life.</p>
+      <div class="btn-row reveal" style="justify-content:center"><a class="btn btn-primary" href="samples.html">Browse the Gear Library</a><a class="btn btn-ghost" href="request.html">Start a request</a></div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/data.js?v=19"></script>
+<script src="assets/js/main.js?v=19"></script>
+<script>
+  // Loop steps (R strategies in tags)
+  const STEPS = [
+    { label: "Design", r: ["Rethink"], title: "Design to be taken apart", text: "Slot joints and screws instead of glue, and shared sizes so parts swap between pieces. If one part breaks, only that part is replaced." },
+    { label: "Make", r: ["Reduce"], title: "Make from what already exists", text: "We build from delivery boxes, offcuts and parts recovered from retired gear before buying anything new." },
+    { label: "Lend", r: ["Reuse"], title: "Lend, don't sell", text: "Teams borrow by the week and we keep ownership, so the gear never ends up forgotten in a storeroom." },
+    { label: "Return", r: ["Reuse"], title: "Return and check", text: "Every piece is cleaned, checked and logged in its gear passport, along with the team's notes on what to improve." },
+    { label: "Repair", r: ["Repair", "Refurbish", "Remanufacture"], title: "Repair and upgrade", text: "Worn parts are fixed. Good ideas become upgrades, like the lamp insert that turned our bubble Black Box into a photosynthesis box." },
+    { label: "Recover", r: ["Repurpose", "Recycle"], title: "Recover parts and materials", text: "When a piece can't be fixed, we keep its parts for the next build and send the rest to paper, glass or e-waste recycling." },
+  ];
+
+  // Diagram
+  const svg = document.getElementById("loop-svg");
+  const C = 280, R = 200, NODE = 46;
+  const pt = (deg, r = R) => [C + r * Math.cos((deg * Math.PI) / 180), C + r * Math.sin((deg * Math.PI) / 180)];
+  const ang = (i) => -90 + i * 60;
+  let g = `<defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l7 4-7 4" fill="none" stroke="#94a3b3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      <marker id="arr-ok" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l7 4-7 4" fill="none" stroke="#6cc8a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    </defs>`;
+  STEPS.forEach((s, i) => {
+    const a1 = ang(i) + 17, a2 = ang(i + 1) - 17, [x1, y1] = pt(a1), [x2, y2] = pt(a2);
+    g += `<path class="cx-arc ${i === 5 ? "close" : ""}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" marker-end="url(#arr)"/>`;
+  });
+  // Shortcut: most gear goes from repair straight back to lending
+  const [rx, ry] = pt(ang(4)), [lx, ly] = pt(ang(2));
+  g += `<path class="cx-short" d="M${(rx + NODE + 8).toFixed(1)} ${ry.toFixed(1)} L${(lx - NODE - 10).toFixed(1)} ${ly.toFixed(1)}" marker-end="url(#arr-ok)"/>`;
+  g += `<text class="cx-short-label" x="${C}" y="${(ry - 30).toFixed(1)}" text-anchor="middle">most gear goes</text><text class="cx-short-label" x="${C}" y="${(ry - 14).toFixed(1)}" text-anchor="middle">straight back</text>`;
+  // Closing note on the last arc
+  const [nx, ny] = pt(-120, R + 40);
+  g += `<text class="cx-arc-label" x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle">parts feed</text><text class="cx-arc-label" x="${nx.toFixed(1)}" y="${(ny + 16).toFixed(1)}" text-anchor="middle">the next build</text>`;
+  g += `<text class="cx-center" x="${C}" y="${C - 20}" text-anchor="middle">Keep it</text><text class="cx-center em" x="${C}" y="${C + 12}" text-anchor="middle">in the loop</text>`;
+  STEPS.forEach((s, i) => {
+    const [x, y] = pt(ang(i));
+    g += `<g class="cx-node" data-i="${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="${NODE}"/><text class="n" y="-8" text-anchor="middle">${String(i + 1).padStart(2, "0")}</text><text class="l" y="14" text-anchor="middle">${s.label}</text></g>`;
+  });
+  svg.insertAdjacentHTML("beforeend", g);
+
+  // Step list
+  const list = document.getElementById("steps");
+  list.innerHTML = STEPS.map((s, i) => `
+    <li class="cx-step reveal" data-i="${i}" data-delay="${i * 50}" tabindex="0">
+      <span class="cx-step-n">${String(i + 1).padStart(2, "0")}</span>
+      <div><h3>${s.title}</h3><p>${s.text}</p><div class="tag-row">${s.r.map((r) => `<span class="tag r">${r}</span>`).join("")}</div></div>
+    </li>`).join("");
+  const nodes = [...svg.querySelectorAll(".cx-node")], items = [...list.children];
+  function on(i) {
+    nodes.forEach((n) => n.classList.toggle("on", +n.dataset.i === i));
+    items.forEach((n) => n.classList.toggle("on", +n.dataset.i === i));
+  }
+  items.forEach((el) => {
+    el.addEventListener("mouseenter", () => on(+el.dataset.i));
+    el.addEventListener("focus", () => on(+el.dataset.i));
+  });
+  nodes.forEach((n) => n.addEventListener("mouseenter", () => on(+n.dataset.i)));
+  list.addEventListener("mouseleave", () => on(-1));
+  svg.addEventListener("mouseleave", () => on(-1));
+
+  // Worked example from the Black Box passport
+  const box = Gear.find("black-box"), bp = Impact.item(box), perLoan = box.price * Impact.LOAN_WEEKS;
+  document.getElementById("example").innerHTML = `
+    <div><p class="eyebrow" style="margin-bottom:10px">Example: our Black Box</p>
+      <p>Each four-week loan earns <strong>${Gear.price(perLoan)}</strong>. Our two boxes have gone out <strong>${bp.lent} times</strong> so far, earning <strong>${Gear.price((perLoan * bp.lent).toLocaleString("en-US"))}</strong>, with ${bp.repairs} repairs along the way. Sold once, a box would earn once and then sit in a cupboard.</p></div>
+    <a class="btn btn-ghost" href="samples.html#black-box">See its passport</a>`;
+
+  // Buy vs borrow
+  const chips = document.getElementById("kit-chips"), buy = document.getElementById("buy");
+  chips.innerHTML = COURSES.map((c, i) => `<button class="chip" aria-pressed="${i === 0}" data-c="${c.id}">${c.title}</button>`).join("");
+  function renderBuy(id) {
+    const c = COURSES.find((x) => x.id === id), W = Impact.LOAN_WEEKS;
+    let newT = 0, rentT = 0, kg = 0;
+    const rows = c.kit.map((k) => {
+      const g = Gear.find(k.id), n = g.passport.newPrice * k.qty, r = g.price * k.qty * W;
+      newT += n; rentT += r; kg += g.passport.kg * k.qty;
+      return `<tr><td>${g.name} <span class="qty-inline">×${k.qty}</span></td><td class="num">${Gear.price(n.toLocaleString("en-US"))}</td><td class="num">${Gear.price(r)}</td></tr>`;
+    }).join("");
+    buy.innerHTML = `
+      <table class="cx-table">
+        <thead><tr><th>Item</th><th class="num">Buy new</th><th class="num">Borrow ${W} weeks</th></tr></thead>
+        <tbody>${rows}</tbody>
+        <tfoot>
+          <tr><td>Total</td><td class="num">${Gear.price(newT.toLocaleString("en-US"))}</td><td class="num ok">${Gear.price(rentT.toLocaleString("en-US"))}</td></tr>
+          <tr class="after"><td>After the project</td><td class="num-wrap">${kg.toFixed(1)} kg of gear sits in a cupboard or is thrown away</td><td class="num-wrap ok">Returned, checked and lent to the next team</td></tr>
+        </tfoot>
+      </table>
+      <p class="cx-saving">Borrowing costs <strong>${Math.round((1 - rentT / newT) * 100)}% less</strong> for this team, and the same gear goes on to serve the next one.</p>`;
+  }
+  chips.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    chips.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    renderBuy(b.dataset.c);
+  });
+  renderBuy(COURSES[0].id);
+
+  renderImpact();
+</script>
+</body>
+</html>

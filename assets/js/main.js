@@ -9,6 +9,7 @@
   const links = [
     ["experiments", "experiments.html", "Experiments"],
     ["samples", "samples.html", "Gear Library"],
+    ["loop", "loop.html", "Our Loop"],
     ["how", "how-it-works.html", "How It Works"],
     ["requests", "my-requests.html", "My Requests"],
     ["about", "about.html", "About"],
@@ -39,7 +40,7 @@
     '<div class="container">' +
     '<div class="footer-grid">' +
     "<div><h4>" + S.brand + "</h4><p>" + S.tagline + "</p></div>" +
-    '<div><h4>Explore</h4><a href="experiments.html">Experiments</a><a href="samples.html">Gear Library</a><a href="how-it-works.html">How It Works</a></div>' +
+    '<div><h4>Explore</h4><a href="experiments.html">Experiments</a><a href="samples.html">Gear Library</a><a href="loop.html">Our Loop</a><a href="how-it-works.html">How It Works</a></div>' +
     '<div><h4>Your requests</h4><a href="request.html">Start a request</a><a href="my-requests.html">My Requests</a><a href="staff.html">Staff view</a></div>' +
     '<div><h4>Company</h4><a href="about.html">About</a><a href="mailto:' + S.email + '">Contact</a><a href="credits.html">Photo credits</a></div>' +
     "</div>" +
@@ -73,11 +74,12 @@
           const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || "";
           const t0 = performance.now(), dur = 1200;
           const step = (t) => {
-            const p = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
-            el.textContent = v + suf;
+            const p = Math.min(1, (t - t0) / dur), dec = +el.dataset.decimals || 0, raw = end * (1 - Math.pow(1 - p, 3));
+            const v = dec ? raw.toFixed(dec) : Math.round(raw).toLocaleString("en-US");
+            el.textContent = (el.dataset.prefix || "") + v + suf;
             if (p < 1) requestAnimationFrame(step);
           };
-          el.textContent = "0" + suf;
+          el.textContent = (el.dataset.prefix || "") + "0" + suf;
           requestAnimationFrame(step);
         });
       }, { threshold: 0.6 })
@@ -219,7 +221,8 @@ window.Store = (function () {
 /* Gear helpers: prices, stock and availability (stock minus items reserved or out on loan). */
 window.Gear = (function () {
   const OUT = ["ready", "in-use"];
-  const all = () => SAMPLES.map((g) => Object.assign({ kind: "custom" }, g)).concat(LAB.map((g) => Object.assign({ kind: "lab", status: "Available" }, g)));
+  const pass = (g) => (window.PASSPORT || {})[g.id] || { lent: 0, repairs: 0, newPrice: 0, kg: 0 };
+  const all = () => SAMPLES.map((g) => Object.assign({ kind: "custom", passport: pass(g) }, g)).concat(LAB.map((g) => Object.assign({ kind: "lab", status: "Available", passport: pass(g) }, g)));
   const find = (id) => all().find((g) => g.id === id);
   // Items in a request. Older requests stored one gearId + qty instead of an items list.
   function items(r) {
@@ -407,3 +410,54 @@ window.List = (function () {
     btn.classList.add("bump");
   };
 })();
+
+/* Circular impact: passports plus live requests. Sample data, so every figure is an estimate.
+   A piece counts as lent once its request is out on loan, returned or back in the library. */
+window.Impact = (function () {
+  const LENT = ["in-use", "returned", "reused"];
+  const LOAN_WEEKS = 4;
+  // Pieces of each item lent through requests on this site
+  function live() {
+    const out = {};
+    Store.all().filter((r) => LENT.includes(r.status)).forEach((r) => {
+      Gear.items(r).forEach((i) => (out[i.id] = (out[i.id] || 0) + (+i.qty || 0)));
+    });
+    return out;
+  }
+  // One item's passport with live loans added
+  function item(x) {
+    const g = Gear.find(typeof x === "string" ? x : x.id), p = g.passport, lent = p.lent + (live()[g.id] || 0);
+    return {
+      lent, repairs: p.repairs, material: p.material, end: p.end, story: p.story || [],
+      perPiece: g.stock ? lent / g.stock : 0,
+      notMade: Math.max(0, lent - g.stock), // every loan beyond our own stock is one new piece nobody had to buy
+    };
+  }
+  function totals() {
+    const add = live();
+    let lent = 0, stock = 0, kg = 0, saved = 0, repairs = 0;
+    Gear.all().forEach((g) => {
+      const p = g.passport, n = p.lent + (add[g.id] || 0);
+      lent += n;
+      repairs += p.repairs;
+      if (g.stock) stock += g.stock;
+      kg += Math.max(0, n - g.stock) * p.kg;
+      saved += n * Math.max(0, p.newPrice - g.price * LOAN_WEEKS);
+    });
+    return { lent, repairs, perPiece: stock ? lent / stock : 0, kg, saved, completed: Store.all().filter((r) => ["returned", "reused"].includes(r.status)).length };
+  }
+  return { item, totals, LOAN_WEEKS };
+})();
+
+/* Fill an impact block: elements with data-impact="lent|perPiece|kg|saved". */
+window.renderImpact = function (root) {
+  const t = Impact.totals();
+  const val = { lent: [t.lent, 0], perPiece: [t.perPiece, 1], kg: [t.kg, 0], saved: [t.saved, 0] };
+  (root || document).querySelectorAll("[data-impact]").forEach((el) => {
+    const [v, dec] = val[el.dataset.impact];
+    el.dataset.count = dec ? v.toFixed(dec) : Math.round(v);
+    if (dec) el.dataset.decimals = dec;
+    const txt = dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US");
+    el.textContent = (el.dataset.prefix || "") + txt + (el.dataset.suffix || "");
+  });
+};

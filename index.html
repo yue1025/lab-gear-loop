@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=16">
+  <link rel="stylesheet" href="assets/css/style.css?v=19">
 </head>
 <body data-page="home">
 <main>
@@ -90,7 +90,7 @@
         <p class="eyebrow">Circular economy, in practice</p>
         <h2 class="h-lg">One box. <em>Two research projects.</em></h2>
         <p class="lead">Our Black Box was first built so we could film the colors of soap bubbles without room reflections. When we moved on to photosynthesis, <strong>we didn't build a new one.</strong> We added a lamp insert and used the same box again.</p>
-        <div class="btn-row"><a class="btn btn-ghost" href="samples.html">See the Gear Library</a></div>
+        <div class="btn-row"><a class="btn btn-primary" href="loop.html">See our full loop</a><a class="btn btn-ghost" href="samples.html">See the Gear Library</a></div>
       </div>
     </div>
   </section>
@@ -98,15 +98,16 @@
   <section class="section dark">
     <div class="container">
       <div class="center stack" style="margin-bottom:56px">
-        <p class="eyebrow reveal">Impact</p>
+        <p class="eyebrow reveal">Circular impact</p>
         <h2 class="h-lg reveal">Built once. <em>Used again and again.</em></h2>
       </div>
       <div class="grid grid-4 center">
-        <div class="stat reveal"><div class="stat-num film-text"><span data-count="16" id="stat-items">16</span></div><div class="stat-label">items to borrow, from <span id="stat-min">NT$2</span> a week</div></div>
-        <div class="stat reveal" data-delay="80"><div class="stat-num film-text"><span data-count="2">2</span></div><div class="stat-label">research projects served</div></div>
-        <div class="stat reveal" data-delay="160"><div class="stat-num film-text"><span data-count="100" data-suffix="%">100%</span></div><div class="stat-label">recycled cardboard bodies</div></div>
-        <div class="stat reveal" data-delay="240"><div class="stat-num film-text"><span data-count="4">4</span> wk</div><div class="stat-label">standard loan period</div></div>
+        <div class="stat reveal"><div class="stat-num film-text"><span data-count="0" data-impact="lent">0</span></div><div class="stat-label">times our gear has gone out on loan</div></div>
+        <div class="stat reveal" data-delay="80"><div class="stat-num film-text"><span data-count="0" data-impact="perPiece" data-suffix="×">0</span></div><div class="stat-label">uses per piece, on average</div></div>
+        <div class="stat reveal" data-delay="160"><div class="stat-num film-text"><span data-count="0" data-impact="kg" data-suffix=" kg">0</span></div><div class="stat-label">of new gear nobody had to buy</div></div>
+        <div class="stat reveal" data-delay="240"><div class="stat-num film-text"><span data-count="0" data-impact="saved" data-prefix="NT$">0</span></div><div class="stat-label">saved by students vs. buying new</div></div>
       </div>
+      <p class="impact-note reveal">Estimates from sample data for this demo. They grow each time staff mark gear as out on loan or returned. <a href="loop.html#impact">How we count</a></p>
     </div>
   </section>
 
@@ -154,12 +155,10 @@
   </section>
 </main>
 
-<script src="assets/js/data.js?v=16"></script>
-<script src="assets/js/main.js?v=16"></script>
+<script src="assets/js/data.js?v=19"></script>
+<script src="assets/js/main.js?v=19"></script>
 <script>
-  const total = SAMPLES.length + LAB.length;
-  const si = document.getElementById("stat-items"); si.dataset.count = total; si.textContent = total;
-  document.getElementById("stat-min").textContent = SITE.currency + Math.min(...SAMPLES.concat(LAB).map((g) => g.price));
+  renderImpact();
   const wrap = document.getElementById("course-cards");
   wrap.innerHTML = COURSES.map((c, i) => `
     <a class="photo-card card-link reveal" data-delay="${i * 80}" href="experiments.html#${c.id}">

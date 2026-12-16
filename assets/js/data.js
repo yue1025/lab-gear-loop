@@ -188,3 +188,60 @@ window.PHOTOS = [
   { name: "Photosynthesis course photo", image: "assets/img/leaf-disks.jpg", credit: {"title": "Measuring Photosynthesis.jpg", "author": "PappasBiology", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Measuring_Photosynthesis.jpg"} },
   { name: "Home page banner: leaves", image: "assets/img/leaf-light.jpg", credit: {"title": "Backlit (14234047217).jpg", "author": "Susanne Nilsson", "license": "CC BY-SA 2.0", "source": "https://commons.wikimedia.org/wiki/File:Backlit_(14234047217).jpg"} },
 ];
+
+/* Gear passports: each item's life so far (sample data for this demo).
+   lent     = times a piece of this item has gone out on loan (all units together)
+   repairs  = repairs and refurbishments so far
+   newPrice = what a team would pay to buy one new, in SITE.currency (estimate)
+   kg       = weight of one piece, used to estimate new gear not made
+   end      = what happens when a piece can't be repaired
+   story    = life history, newest last (custom gear only) */
+window.PASSPORT = {
+  "black-box": {
+    lent: 7, repairs: 2, newPrice: 600, kg: 1.2,
+    material: "Recycled cardboard, water-based matte black paint",
+    end: "Ports and hardware move to the next box; cardboard goes to paper recycling.",
+    story: [
+      ["2025 Sep", "Built from delivery boxes for our soap bubble project."],
+      ["2025 Nov", "First loans: three teams filming thin films."],
+      ["2026 Mar", "Worn lid re-cut and the inside repainted."],
+      ["2026 Sep", "New lamp insert added for photosynthesis. No new box built."],
+      ["2026 Dec", "Out on loan for the floating leaf disk assay."],
+    ],
+  },
+  "light-table": {
+    lent: 5, repairs: 1, newPrice: 500, kg: 0.8,
+    material: "Recycled cardboard, white paper, clear tape",
+    end: "Paper top is replaced when it yellows; the frame is reused or recycled.",
+    story: [
+      ["2025 Sep", "Built alongside the Black Box for bubble colors."],
+      ["2026 Jan", "Paper top replaced after five loans."],
+      ["2026 Oct", "Second unit made from a returned box's offcuts."],
+    ],
+  },
+  "mesh-frames": {
+    lent: 0, repairs: 0, newPrice: 400, kg: 0.5,
+    material: "Window-screen offcuts, cardboard frames",
+    end: "Designed to come apart: mesh and frames are separated for reuse.",
+    story: [
+      ["2026 Nov", "Prototype built from leftover window-screen mesh."],
+      ["Next", "Testing in the Black Box, then into the library."],
+    ],
+  },
+  beaker:      { lent: 96,  repairs: 0, newPrice: 120,  kg: 0.07, material: "Borosilicate glass",            end: "Chipped glass goes to glass recycling." },
+  cylinder:    { lent: 44,  repairs: 0, newPrice: 250,  kg: 0.15, material: "Borosilicate glass",            end: "Cracked cylinders go to glass recycling." },
+  flask:       { lent: 38,  repairs: 0, newPrice: 180,  kg: 0.12, material: "Borosilicate glass",            end: "Cracked flasks go to glass recycling." },
+  petri:       { lent: 150, repairs: 0, newPrice: 60,   kg: 0.08, material: "Soda-lime glass",               end: "Broken dishes go to glass recycling." },
+  testtube:    { lent: 22,  repairs: 3, newPrice: 450,  kg: 0.6,  material: "Glass tubes, wooden rack",      end: "Broken tubes are replaced one by one; the rack stays in use." },
+  dropper:     { lent: 30,  repairs: 2, newPrice: 150,  kg: 0.05, material: "Glass, rubber bulbs",           end: "Worn bulbs are replaced; the glass is reused." },
+  funnel:      { lent: 18,  repairs: 0, newPrice: 120,  kg: 0.1,  material: "Glass",                         end: "Broken funnels go to glass recycling." },
+  rod:         { lent: 64,  repairs: 0, newPrice: 100,  kg: 0.06, material: "Glass",                         end: "Broken rods go to glass recycling." },
+  thermometer: { lent: 21,  repairs: 4, newPrice: 350,  kg: 0.08, material: "Steel probe, plastic body",     end: "Batteries are replaced; dead units go to e-waste collection." },
+  balance:     { lent: 14,  repairs: 2, newPrice: 1800, kg: 0.6,  material: "Plastic body, steel pan",       end: "Recalibrated each loop; dead units go to e-waste collection." },
+  caliper:     { lent: 11,  repairs: 1, newPrice: 600,  kg: 0.15, material: "Stainless steel",               end: "Batteries are replaced; steel is recycled at end of life." },
+  stopwatch:   { lent: 19,  repairs: 2, newPrice: 300,  kg: 0.07, material: "Plastic, electronics",          end: "Batteries are replaced; dead units go to e-waste collection." },
+  magnifier:   { lent: 15,  repairs: 0, newPrice: 150,  kg: 0.1,  material: "Glass lens, plastic handle",    end: "Lenses are kept as spare parts." },
+  stand:       { lent: 17,  repairs: 1, newPrice: 900,  kg: 2.5,  material: "Steel",                         end: "Clamps are swapped when worn; steel is recycled at end of life." },
+  washbottle:  { lent: 20,  repairs: 0, newPrice: 120,  kg: 0.08, material: "LDPE plastic",                  end: "Cracked bottles go to plastic recycling." },
+  goggles:     { lent: 48,  repairs: 0, newPrice: 200,  kg: 0.05, material: "Polycarbonate",                 end: "Cleaned after every loan; scratched lenses are retired." },
+};

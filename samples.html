@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=16">
+  <link rel="stylesheet" href="assets/css/style.css?v=19">
 </head>
 <body data-page="samples">
 <main>
@@ -85,10 +85,33 @@
   </figure>
 </div>
 
-<script src="assets/js/data.js?v=16"></script>
-<script src="assets/js/main.js?v=16"></script>
+<script src="assets/js/data.js?v=19"></script>
+<script src="assets/js/main.js?v=19"></script>
 <script>
   const courseTitle = (id) => (COURSES.find((c) => c.id === id) || {}).title;
+  const loopIcon = '<svg class="loop-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>';
+  const times = (n) => n + (n === 1 ? " time" : " times");
+  // One-line loop summary for compact cards
+  function loopLine(g) {
+    const p = Impact.item(g);
+    if (!p.lent) return `<p class="loop-line">${loopIcon}<span>New: first loop coming up</span></p>`;
+    return `<p class="loop-line">${loopIcon}<span>Lent ${times(p.lent)} · ${p.perPiece.toFixed(1)} uses per piece</span></p>`;
+  }
+  // Full passport for custom gear
+  function passport(g) {
+    const p = Impact.item(g);
+    return `
+      <div class="passport">
+        <div class="passport-head"><span class="eyebrow">Gear passport</span><a href="loop.html">How the loop works</a></div>
+        <div class="passport-stats">
+          <div><strong>${p.lent}</strong><span>times lent</span></div>
+          <div><strong>${g.usedIn.length}</strong><span>topic${g.usedIn.length === 1 ? "" : "s"}</span></div>
+          <div><strong>${p.repairs}</strong><span>repair${p.repairs === 1 ? "" : "s"}</span></div>
+        </div>
+        <ol class="story">${p.story.map(([d, t]) => `<li><span class="code">${d}</span><span>${t}</span></li>`).join("")}</ol>
+        <p class="passport-end"><strong>End of life:</strong> ${p.end}</p>
+      </div>`;
+  }
   const stockTag = (g) => { const s = Gear.stockLabel(g); return `<span class="tag ${s.cls}">${s.text}</span>`; };
   // Gear buttons add to the borrow list; once added they open the list instead.
   const borrowBtn = (g, small) => {
@@ -132,9 +155,9 @@
         <p>${s.description}</p>
         <table class="specs">${s.specs.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}
           <tr><td>Used in</td><td>${s.usedIn.map((c) => `<a href="experiments.html#${c}">${courseTitle(c)}</a>`).join(", ")}</td></tr>
-          <tr><td>Times reused</td><td>${s.loops === 0 ? "New" : s.loops + " project" + (s.loops > 1 ? "s" : "")}</td></tr>
           <tr><td>In stock</td><td>${s.stock === 0 ? "Prototype only" : s.stock + " units"}</td></tr>
         </table>
+        ${passport(s)}
         <div class="price-row">
           <div class="price"><strong>${Gear.price(s.price)}</strong> / ${SITE.priceUnit}</div>
           ${borrowBtn(s)}
@@ -155,6 +178,7 @@
           <div class="tag-row">${stockTag(g)}</div>
           <h3>${g.name}</h3>
           <p>${g.short}</p>
+          ${loopLine(g)}
           <div class="price-row">
             <div class="price"><strong>${Gear.price(g.price)}</strong> / ${SITE.priceUnit}</div>
             ${borrowBtn(g, true)}
@@ -188,6 +212,7 @@
     lbCap.innerHTML = `
       <div><div class="tag-row"><span class="tag ${st.cls}">${st.text}</span><span class="code">${g.code}</span></div>
       <strong class="lb-name">${g.name}</strong>
+      <span class="lb-loop">${loopIcon}${(() => { const p = Impact.item(g); return (p.lent ? "Lent " + times(p.lent) + " · " + p.repairs + " repair" + (p.repairs === 1 ? "" : "s") : "New: first loop coming up") + " · " + p.material; })()}</span>
       ${g.credit ? `<span class="lb-credit">Photo: ${esc(g.credit.author)}, ${esc(g.credit.license)} · <a href="${g.credit.source}" target="_blank" rel="noopener">Source</a></span>` : ""}</div>
       <div class="lb-side"><span class="price"><strong>${Gear.price(g.price)}</strong> / ${SITE.priceUnit}</span>${borrowBtn(g, true)}<span class="lb-count">${lbIndex + 1} / ${lbList.length}</span></div>`;
     lb.querySelectorAll(".lb-nav").forEach((b) => (b.hidden = lbList.length < 2));
