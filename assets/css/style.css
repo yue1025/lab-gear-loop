@@ -20,6 +20,8 @@
 }
 
 * { box-sizing: border-box; }
+/* Keep the hidden attribute working even on elements styled with display: grid/flex */
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; background: var(--bg); }
 body {
   margin: 0;
