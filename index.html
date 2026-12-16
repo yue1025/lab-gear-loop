@@ -7,27 +7,42 @@
   <meta name="description" content="We build the lab gear your school experiment needs, lend it to you, and reuse it for the next team.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body data-page="home">
 <main>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <p class="pill"><b>NEW</b> Photosynthesis gear now in the library</p>
-        <h1 class="h-xl"><span class="grad-text">Built for your experiment.</span><br><span class="film-text">Back for the next one.</span></h1>
-        <p class="lead">You designed the perfect experiment, but the equipment you need doesn't exist. Tell us what you need. We build it, lend it to you, and once you return it, it goes on to help the next team.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="request.html">Start a request</a>
-          <a class="btn btn-ghost" href="experiments.html">Explore experiments</a>
-        </div>
-      </div>
-      <div class="hero-media reveal">
-        <img src="assets/img/bubble.jpg" alt="A soap bubble showing bands of interference colors, photographed inside the Black Box">
-        <span class="caption">Shot inside our Black Box + Diffuse Light Table</span>
+  <section class="hero-slider" aria-roledescription="carousel" aria-label="Highlights">
+    <div class="slide on" data-pos="50% 74%">
+      <img src="assets/img/bubble.jpg" alt="A soap bubble showing bands of interference colors, photographed inside our Black Box">
+      <div class="slide-content">
+        <p class="eyebrow">Custom lab gear for student research</p>
+        <h1 class="h-xl">Built for your experiment.<br><em>Back for the next one.</em></h1>
+        <p class="lead">Tell us what your experiment needs. We build it, lend it to you, and once you return it, it goes on to help the next team.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="request.html">Start a request</a><a class="btn btn-ghost" href="experiments.html">Explore experiments</a></div>
       </div>
     </div>
+    <div class="slide dim" data-pos="50% 50%" aria-hidden="true">
+      <img src="assets/img/leaf-light.jpg" alt="Sunlight shining through green leaves" loading="lazy">
+      <div class="slide-content">
+        <p class="eyebrow">New in the library</p>
+        <h2 class="h-xl">Photosynthesis gear,<br><em>ready to borrow.</em></h2>
+        <p class="lead">A lamp insert for the Black Box, plus the glassware and balance you need for the floating leaf disk assay.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="experiments.html#photosynthesis" tabindex="-1">See the experiment</a></div>
+      </div>
+    </div>
+    <div class="slide" data-pos="50% 62%" aria-hidden="true">
+      <img src="assets/img/setup-inside.jpg" alt="Inside the Black Box, lit from below by the Diffuse Light Table" loading="lazy">
+      <div class="slide-content">
+        <p class="eyebrow">Circular economy</p>
+        <h2 class="h-xl">One box.<br><em>Two research projects.</em></h2>
+        <p class="lead">Every piece we lend comes back, gets checked, and goes out again to the next team.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="samples.html" tabindex="-1">Browse the Gear Library</a></div>
+      </div>
+    </div>
+    <button class="slider-arrow prev" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="slider-arrow next" aria-label="Next slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="slider-dots" role="tablist"></div>
   </section>
 
   <section class="section">
@@ -83,12 +98,36 @@
 
   <section class="section">
     <div class="container">
-      <div class="stack" style="margin-bottom:48px">
+      <div class="center stack" style="margin-bottom:64px">
         <p class="eyebrow reveal">Start from a course</p>
         <h2 class="h-lg reveal">Experiments we already support</h2>
         <p class="lead reveal">Based on the topics in the high school Natural Science Inquiry &amp; Practice course.</p>
       </div>
       <div class="grid grid-2" id="course-cards"></div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container">
+      <div class="center stack" style="margin-bottom:64px">
+        <p class="eyebrow reveal">Student stories</p>
+        <h2 class="h-lg reveal">What teams told us</h2>
+      </div>
+      <div class="grid grid-3">
+        <figure class="quote reveal">
+          <blockquote>We spent two weeks fighting reflections. Inside the Black Box, the bubble colors finally showed up on camera.</blockquote>
+          <figcaption><span class="avatar">A</span><span><strong>Demo Team A</strong>Grade 11 · Soap bubbles</span></figcaption>
+        </figure>
+        <figure class="quote reveal" data-delay="80">
+          <blockquote>Borrowing a balance and twenty petri dishes for a month cost less than buying one beaker set, and nothing sits in a cupboard afterwards.</blockquote>
+          <figcaption><span class="avatar">C</span><span><strong>Demo Team C</strong>Grade 10 · Photosynthesis</span></figcaption>
+        </figure>
+        <figure class="quote reveal" data-delay="160">
+          <blockquote>We asked for a pendulum release clamp and had a sketch back within a week. Now it's in the library for the next team.</blockquote>
+          <figcaption><span class="avatar">B</span><span><strong>Demo Team B</strong>Grade 11 · Custom build</span></figcaption>
+        </figure>
+      </div>
+      <p class="center muted reveal" style="margin-top:40px;font-size:13px">Sample quotes written for this demo.</p>
     </div>
   </section>
 
@@ -101,19 +140,54 @@
   </section>
 </main>
 
-<script src="assets/js/data.js?v=5"></script>
-<script src="assets/js/main.js?v=5"></script>
+<script src="assets/js/data.js?v=6"></script>
+<script src="assets/js/main.js?v=6"></script>
 <script>
   const total = SAMPLES.length + LAB.length;
   const si = document.getElementById("stat-items"); si.dataset.count = total; si.textContent = total;
   document.getElementById("stat-min").textContent = SITE.currency + Math.min(...SAMPLES.concat(LAB).map((g) => g.price));
   const wrap = document.getElementById("course-cards");
-  wrap.innerHTML = COURSES.map((c, i) =>
-    '<a class="card card-link reveal" data-delay="' + i * 80 + '" href="experiments.html#' + c.id + '">' +
-    '<p class="eyebrow">' + c.subtitle + '</p><h3 class="h-md" style="margin-bottom:14px">' + c.title + '</h3>' +
-    '<p>' + c.summary + '</p><p style="margin-top:18px;color:var(--brand)" class="link-arrow">' + c.directions.length + ' experiment directions</p></a>'
-  ).join("");
+  wrap.innerHTML = COURSES.map((c, i) => `
+    <a class="photo-card card-link reveal" data-delay="${i * 80}" href="experiments.html#${c.id}">
+      <div class="photo"><img src="${c.cover}" alt="" loading="lazy"></div>
+      <p class="eyebrow">${c.subtitle}</p>
+      <h3 class="h-md">${c.title}</h3>
+      <p class="muted">${c.summary}</p>
+      <span class="link-arrow">${c.directions.length} experiment directions</span>
+    </a>`).join("");
   observeReveal(wrap);
+
+  // Hero slider: crossfade every 7 s, pauses on hover, arrows and dots
+  (function () {
+    const root = document.querySelector(".hero-slider");
+    const slides = [...root.querySelectorAll(".slide")];
+    const dots = root.querySelector(".slider-dots");
+    slides.forEach((sl, i) => {
+      sl.querySelector("img").style.objectPosition = sl.dataset.pos;
+      const d = document.createElement("button");
+      d.setAttribute("role", "tab"); d.setAttribute("aria-label", "Slide " + (i + 1));
+      d.addEventListener("click", () => { go(i); restart(); });
+      dots.append(d);
+    });
+    let cur = 0, timer = null;
+    function go(n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((sl, i) => {
+        const on = i === cur;
+        sl.classList.toggle("on", on);
+        sl.setAttribute("aria-hidden", String(!on));
+        sl.querySelectorAll("a").forEach((a) => (a.tabIndex = on ? 0 : -1));
+      });
+      [...dots.children].forEach((d, i) => d.setAttribute("aria-selected", String(i === cur)));
+    }
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function restart() { clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 7000); }
+    root.querySelector(".prev").addEventListener("click", () => { go(cur - 1); restart(); });
+    root.querySelector(".next").addEventListener("click", () => { go(cur + 1); restart(); });
+    root.addEventListener("mouseenter", () => clearInterval(timer));
+    root.addEventListener("mouseleave", restart);
+    go(0); restart();
+  })();
 </script>
 </body>
 </html>

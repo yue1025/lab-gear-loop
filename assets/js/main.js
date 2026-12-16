@@ -4,7 +4,7 @@
   const page = document.body.dataset.page || "";
 
   const logoSvg =
-    '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2ec4d6"/><stop offset=".5" stop-color="#5ee07a"/><stop offset="1" stop-color="#c86bfa"/></linearGradient></defs><circle cx="16" cy="16" r="11" fill="none" stroke="url(#lg)" stroke-width="4"/><path d="M24.5 6.5l3 6.5-7 .5" fill="none" stroke="#3ad6ae" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#d8b98f" stroke-width="2"/><path d="M24.5 6.5l3 6.5-7 .5" fill="none" stroke="#d8b98f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   const links = [
     ["experiments", "experiments.html", "Experiments"],
@@ -45,6 +45,15 @@
     '<div class="footer-bottom"><span>© ' + new Date().getFullYear() + " " + S.brand + ". A student project for demonstration.</span><span>Requests on this site are simulated and stored only in your browser.</span></div>" +
     "</div>";
   document.body.append(footer);
+
+  // Floating quick actions on the right edge
+  const dock = document.createElement("div");
+  dock.className = "dock";
+  dock.innerHTML =
+    (page === "request" ? "" :
+    '<a href="request.html" aria-label="Start a request"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><span>Request</span></a>') +
+    '<a href="mailto:' + S.email + '" aria-label="Email us"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg><span>Contact</span></a>';
+  document.body.append(dock);
 
   // Background glows (decoration only)
   const glow = document.createElement("div");

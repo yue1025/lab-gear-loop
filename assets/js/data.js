@@ -16,6 +16,7 @@ window.COURSES = [
     title: "Soap Bubbles",
     subtitle: "Thin-film interference",
     image: "assets/img/bubble.jpg",
+    cover: "assets/img/bubble.jpg",
     summary:
       "The colors on a bubble come from light reflecting off both surfaces of a film thinner than a micron. As the film drains and thins, the colors shift in a predictable order, so the color tells you the thickness.",
     whyHard:
@@ -51,6 +52,7 @@ window.COURSES = [
     subtitle: "Floating leaf disk assay",
     image: null,
     diagram: true,
+    cover: "assets/img/leaf-disks.jpg",
     summary:
       "Leaf disks sink in a bicarbonate solution once the air is drawn out of them. As they photosynthesize, oxygen builds up inside and they float again. The time it takes them to rise is a simple measure of the photosynthesis rate.",
     whyHard:
@@ -170,4 +172,10 @@ window.STATUSES = [
   { key: "in-use", label: "In use", note: "Good luck with your experiment." },
   { key: "returned", label: "Returned", note: "Thanks! We are inspecting it." },
   { key: "reused", label: "Back in the library", note: "Refurbished and ready for the next team." },
+];
+
+/* Other photos used on the site that need attribution (shown on credits.html). */
+window.PHOTOS = [
+  { name: "Photosynthesis course photo", image: "assets/img/leaf-disks.jpg", credit: {"title": "Measuring Photosynthesis.jpg", "author": "PappasBiology", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Measuring_Photosynthesis.jpg"} },
+  { name: "Home page banner: leaves", image: "assets/img/leaf-light.jpg", credit: {"title": "Backlit (14234047217).jpg", "author": "Susanne Nilsson", "license": "CC BY-SA 2.0", "source": "https://commons.wikimedia.org/wiki/File:Backlit_(14234047217).jpg"} },
 ];

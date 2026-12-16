@@ -6,8 +6,8 @@
   <title>Photo Credits · {brand}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body data-page="credits">
 <main>
@@ -15,7 +15,7 @@
     <div class="container narrow">
       <p class="eyebrow">Photo credits</p>
       <h1 class="h-lg">Where our photos come from</h1>
-      <p class="lead">Photos of our custom gear and experiments were taken by our team. Photos of standard lab equipment come from Wikimedia Commons and are used under the licenses below. We resized them, and brightened or cropped the backgrounds of some.</p>
+      <p class="lead">Photos of our custom gear and experiments were taken by our team. Photos of standard lab equipment and a few experiment photos come from Wikimedia Commons and are used under the licenses below. We resized them, and brightened or cropped the backgrounds of some.</p>
     </div>
   </section>
   <section class="section tight" style="padding-top:0">
@@ -24,10 +24,10 @@
     </div>
   </section>
 </main>
-<script src="assets/js/data.js?v=5"></script>
-<script src="assets/js/main.js?v=5"></script>
+<script src="assets/js/data.js?v=6"></script>
+<script src="assets/js/main.js?v=6"></script>
 <script>
-  document.getElementById("credits").innerHTML = LAB.filter((g) => g.credit).map((g) => `
+  document.getElementById("credits").innerHTML = LAB.concat(window.PHOTOS || []).filter((g) => g.credit).map((g) => `
     <li>
       <img src="${g.image}" alt="">
       <div>
