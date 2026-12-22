@@ -39,7 +39,7 @@
   footer.innerHTML =
     '<div class="container">' +
     '<div class="footer-grid">' +
-    "<div><h4>" + S.brand + "</h4><p>" + S.tagline + "</p></div>" +
+    '<div><h4 class="footer-brand">' + S.brand + "</h4><p>" + S.tagline + "</p></div>" +
     '<div><h4>Explore</h4><a href="experiments.html">Experiments</a><a href="samples.html">Gear Library</a><a href="loop.html">Our Loop</a><a href="how-it-works.html">How It Works</a></div>' +
     '<div><h4>Your requests</h4><a href="request.html">Start a request</a><a href="my-requests.html">My Requests</a><a href="staff.html">Staff view</a></div>' +
     '<div><h4>Company</h4><a href="about.html">About</a><a href="mailto:' + S.email + '">Contact</a><a href="credits.html">Photo credits</a></div>' +

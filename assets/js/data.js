@@ -1,8 +1,8 @@
 /* Site content. Edit this file to change the brand name, experiments and samples. */
 
 window.SITE = {
-  // Temporary brand: replace when the company name and logo are decided.
-  brand: "Untitled Lab",
+  // Company name: keep this exact capitalisation. The logo is not final yet.
+  brand: "COrbit",
   tagline: "Custom lab gear for student research. Borrowed, returned, reused.",
   email: "hello@example.com",
   currency: "NT$",
