@@ -2,8 +2,8 @@
 
 window.SITE = {
   // Company name: keep this exact capitalisation. The logo is not final yet.
-  brand: "COrbit",
-  // What the C stands for. Shown on the About page (cards) and the home page (one line).
+  brand: "COrtrit",
+  // The three C ideas behind the name ("tri" = three). Shown on the About page (cards) and the home page (one line).
   nameWords: [
     { word: "Craft", text: "We build gear to fit your experiment." },
     { word: "Carry", text: "When you're done, we carry it on to the next team." },

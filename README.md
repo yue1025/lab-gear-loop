@@ -1,4 +1,4 @@
-# COrbit
+# COrtrit
 
 Demo website for a high school English project: a simulated startup that builds custom lab gear for student experiments, lends it out, and reuses it after it is returned (circular economy).
 
