@@ -449,6 +449,10 @@ details p { margin-top: 12px; color: var(--muted); }
 .slide.on img { transform: scale(1); }
 .slide::after { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(10, 14, 19, 0.55), rgba(10, 14, 19, 0.2) 75%), linear-gradient(180deg, rgba(10, 14, 19, 0.5) 0%, rgba(10, 14, 19, 0.05) 35%, rgba(10, 14, 19, 0.25) 70%, var(--bg) 100%); }
 .slide-content { position: relative; z-index: 2; max-width: 860px; padding: 0 64px; }
+.slide-content.wide { max-width: 1080px; }
+/* The slogan: lines may break between its sentences, never inside one */
+.slogan { font-size: clamp(60px, min(8.4vw, 14vh), 108px); line-height: 1.02; }
+.slogan span, .slogan em { white-space: nowrap; }
 .slide-content .eyebrow { color: rgba(228, 235, 242, 0.9); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8); }
 .slide-content h1, .slide-content h2 { text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5); }
 .slide-content .lead { color: rgba(228, 235, 242, 0.85); margin: 26px auto 40px; max-width: 580px; text-shadow: 0 1px 16px rgba(0, 0, 0, 0.6); }
@@ -487,7 +491,7 @@ a.photo-card:hover { transform: none; }
   .slider-arrow { display: none; }
 }
 /* Short phones: leave room so the dots never sit on the buttons */
-@media (max-width: 640px) { .hero-slider { min-height: 640px; } }
+@media (max-width: 640px) { .hero-slider { min-height: 640px; } .slogan { font-size: clamp(48px, 15vw, 64px); } }
 @media (max-width: 359px) { .hero-slider { min-height: 690px; } }
 .slide.dim::after { background: radial-gradient(ellipse 60% 55% at 50% 48%, rgba(10, 14, 19, 0.78), rgba(10, 14, 19, 0.45) 80%), linear-gradient(180deg, rgba(10, 14, 19, 0.5) 0%, rgba(10, 14, 19, 0.2) 40%, var(--bg) 100%); }
 @media (max-width: 640px) { .lab-body .tag { font-family: var(--font); white-space: nowrap; } }
