@@ -1,7 +1,7 @@
 /* Site content. Edit this file to change the brand name, experiments and samples. */
 
 window.SITE = {
-  // Company name: keep this exact capitalisation. The logo is not final yet.
+  // Company name: keep this exact capitalisation.
   brand: "cOrtrit",
   // The three C ideas behind the name ("tri" = three). They structure the loop on every page.
   // steps: the two loop steps in each idea. text: About page. teams: home page, written for borrowers.

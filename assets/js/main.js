@@ -4,7 +4,7 @@
   const page = document.body.dataset.page || "";
 
   // The team's wordmark, shared by the header and footer. Keep the drawing as it is; CSS sets only its height.
-  const wordmark = '<img class="wordmark" src="assets/img/wordmark.svg" width="421" height="109" alt="' + S.brand + '">';
+  const wordmark = '<img class="wordmark" src="assets/img/wordmark.svg?v=2" width="421" height="109" alt="' + S.brand + '">';
 
   const links = [
     ["experiments", "experiments.html", "Experiments"],
