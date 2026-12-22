@@ -11,9 +11,11 @@
     ["samples", "samples.html", "Gear Library"],
     ["loop", "loop.html", "Our Loop"],
     ["how", "how-it-works.html", "How It Works"],
-    ["requests", "my-requests.html", "My Requests"],
     ["about", "about.html", "About"],
   ];
+
+  // My Requests sits beside the List button; on phones it moves into the menu
+  const reqLink = (cls) => '<a class="' + cls + '" href="my-requests.html"' + (page === "requests" ? ' aria-current="page"' : "") + ">My Requests</a>";
 
   const header = document.createElement("header");
   header.className = "nav";
@@ -22,8 +24,9 @@
     '<a class="logo" href="index.html">' + logoSvg + "<span>" + S.brand + "</span></a>" +
     '<nav class="nav-links" aria-label="Main">' +
     links.map(([k, h, t]) => '<a href="' + h + '"' + (k === page ? ' aria-current="page"' : "") + ">" + t + "</a>").join("") +
-    '<a href="mailto:' + S.email + '">Contact</a>' +
+    reqLink("in-menu") +
     "</nav>" +
+    reqLink("nav-req") +
     '<a class="btn btn-primary" href="request.html">Start a request</a>' +
     '<button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>' +
     "</div>";
