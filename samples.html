@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=26">
+  <link rel="stylesheet" href="assets/css/style.css?v=27">
 </head>
 <body data-page="samples">
 <main>
@@ -62,7 +62,7 @@
       </div>
       <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
       <div class="grid grid-4" id="lab-grid"></div>
-      <p class="demo-note">Equipment photos: Wikimedia Commons. <a href="credits.html">See photo credits</a>.</p>
+      <p class="demo-note">Loan counts for standard equipment are sample data. Equipment photos: Wikimedia Commons. <a href="credits.html">See photo credits</a>.</p>
     </div>
   </section>
 
@@ -85,8 +85,8 @@
   </figure>
 </div>
 
-<script src="assets/js/data.js?v=26"></script>
-<script src="assets/js/main.js?v=26"></script>
+<script src="assets/js/data.js?v=27"></script>
+<script src="assets/js/main.js?v=27"></script>
 <script>
   const courseTitle = (id) => (COURSES.find((c) => c.id === id) || {}).title;
   const loopIcon = '<svg class="loop-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>';
@@ -102,7 +102,7 @@
     const p = Impact.item(g);
     return `
       <div class="passport" id="${g.id}-passport">
-        <div class="passport-head"><span class="eyebrow">Gear passport</span><a href="loop.html">How the loop works</a></div>
+        <div class="passport-head"><span class="eyebrow">Gear passport · ${p.real ? "Real" : "Sample"} data</span><a href="loop.html">How the loop works</a></div>
         <div class="passport-stats">
           <div><strong>${p.lent}</strong><span>times lent</span></div>
           <div><strong>${g.usedIn.length}</strong><span>topic${g.usedIn.length === 1 ? "" : "s"}</span></div>
@@ -162,7 +162,7 @@
         <p>${s.description}</p>
         <table class="specs">${s.specs.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}
           <tr><td>Used in</td><td>${s.usedIn.map((c) => `<a href="experiments.html#${c}">${courseTitle(c)}</a>`).join(", ")}</td></tr>
-          <tr><td>In stock</td><td>${s.stock === 0 ? "Prototype only" : s.stock + " units"}</td></tr>
+          <tr><td>In stock</td><td>${s.stock === 0 ? "Prototype only" : s.stock + (s.stock === 1 ? " unit" : " units")}</td></tr>
         </table>
         ${passport(s)}
       </div>

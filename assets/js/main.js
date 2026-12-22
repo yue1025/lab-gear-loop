@@ -147,15 +147,15 @@ window.Store = (function () {
     {
       id: "REQ-1027",
       type: "borrow",
-      gearId: "black-box",
-      title: "Black Box (BX-01)",
-      items: [{ id: "black-box", qty: 1 }],
+      gearId: "balance",
+      title: "Electronic Balance, 0.01 g (MS-02)",
+      items: [{ id: "balance", qty: 1 }],
       qty: 1,
       course: "photosynthesis",
       name: "Demo Team A",
       school: "Demo High School",
       email: "team-a@example.com",
-      details: "Floating leaf disk experiment. Need the box with a lamp opening in the lid.",
+      details: "Floating leaf disk experiment. Weighing baking soda for the bicarbonate solution.",
       needBy: "2026-12-20",
       returnBy: "2027-01-17",
       status: "in-use",
@@ -198,10 +198,12 @@ window.Store = (function () {
       demo: true,
     },
   ];
+  // Browsers that saved the older sample request for the Black Box get the current sample, with its status kept
+  const refresh = (r) => (r.demo && r.id === "REQ-1027" && r.gearId === "black-box" ? Object.assign({}, seed[0], { status: r.status }) : r);
   function all() {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) return JSON.parse(raw);
+      if (raw) return JSON.parse(raw).map(refresh);
     } catch (e) {}
     save(seed);
     return seed.slice();
@@ -267,7 +269,7 @@ window.Gear = (function () {
     if (g.stock === 0) return { text: "Not yet available", cls: "proto" };
     const a = available(g.id);
     if (a === 0) return { text: "Out of stock", cls: "out" };
-    return { text: a + " of " + g.stock + " available", cls: a <= Math.max(1, Math.floor(g.stock * 0.2)) ? "low" : "ok" };
+    return { text: a + " of " + g.stock + " available", cls: a < g.stock && a <= Math.max(1, Math.floor(g.stock * 0.2)) ? "low" : "ok" };
   }
   return { all, find, items, pieces, onLoan, available, price, perUnit, weeks, perWeek, cost, summary, stockLabel };
 })();
@@ -276,7 +278,8 @@ window.Gear = (function () {
 window.List = (function () {
   const KEY = "borrow-list-v1";
   const read = () => {
-    try { return (JSON.parse(localStorage.getItem(KEY)) || []).filter((i) => Gear.find(i.id)); } catch (e) { return []; }
+    // Drop unknown items and cap saved quantities at the current stock
+    try { return (JSON.parse(localStorage.getItem(KEY)) || []).filter((i) => Gear.find(i.id)).map((i) => ({ id: i.id, qty: Math.min(max(i.id), i.qty) })); } catch (e) { return []; }
   };
   function write(list) {
     try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
@@ -423,7 +426,7 @@ window.List = (function () {
   };
 })();
 
-/* Circular impact: passports plus live requests. Sample data, so every figure is an estimate.
+/* Circular impact: passports plus live requests. Only the Black Box history is real, so the totals are estimates.
    A piece counts as lent once its request is out on loan, returned or back in the library. */
 window.Impact = (function () {
   const LENT = ["in-use", "returned", "reused"];
@@ -440,7 +443,7 @@ window.Impact = (function () {
   function item(x) {
     const g = Gear.find(typeof x === "string" ? x : x.id), p = g.passport, lent = p.lent + (live()[g.id] || 0);
     return {
-      lent, repairs: p.repairs, material: p.material, end: p.end, story: p.story || [],
+      real: !!p.real, lent, repairs: p.repairs, material: p.material, end: p.end, story: p.story || [],
       perPiece: g.stock ? lent / g.stock : 0,
       notMade: Math.max(0, lent - g.stock), // every loan beyond our own stock is one new piece nobody had to buy
     };

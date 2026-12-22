@@ -106,7 +106,7 @@ window.COURSES = [
     ],
     caseStudy: {
       title: "Reuse in action",
-      text: "This setup reuses the same Black Box first built for the bubble project, with a new lid insert for the lamp. One box, two research projects, zero new cardboard.",
+      text: "This setup reuses the same Black Box first built for the bubble project, now with a desk lamp. One box, two research projects.",
     },
   },
 ];
@@ -122,14 +122,13 @@ window.SAMPLES = [
     description:
       "A cardboard enclosure painted matte black inside, with a camera port and an access port. It blocks room reflections so only the light you choose reaches your sample.",
     specs: [
-      ["Material", "Recycled cardboard, matte black paint"],
+      ["Material", "Cardboard box, painted black inside"],
       ["Ports", "1 camera port, 1 access port"],
       ["Best with", "Phone camera on a stand"],
     ],
     usedIn: ["bubbles", "photosynthesis"],
-    loops: 2,
     price: 50,
-    stock: 2,
+    stock: 1, // one real box
   },
   {
     id: "light-table",
@@ -146,7 +145,6 @@ window.SAMPLES = [
       ["Best with", "Black Box, black backdrop cloth"],
     ],
     usedIn: ["bubbles"],
-    loops: 1,
     price: 30,
     stock: 3,
   },
@@ -165,7 +163,6 @@ window.SAMPLES = [
       ["Best with", "Black Box, water bath tray"],
     ],
     usedIn: ["photosynthesis"],
-    loops: 0,
     price: 40,
     stock: 0,
   },
@@ -208,7 +205,8 @@ window.PHOTOS = [
   { name: "Home page banner: leaves", image: "assets/img/leaf-light.jpg", credit: {"title": "Backlit (14234047217).jpg", "author": "Susanne Nilsson", "license": "CC BY-SA 2.0", "source": "https://commons.wikimedia.org/wiki/File:Backlit_(14234047217).jpg"} },
 ];
 
-/* Gear passports: each item's life so far (sample data for this demo).
+/* Gear passports: each item's life so far. The Black Box history is real (real: true);
+   every other figure is sample data for this demo.
    lent     = times a piece of this item has gone out on loan (all units together)
    repairs  = repairs and refurbishments so far
    newPrice = what a team would pay to buy one new, in SITE.currency (estimate)
@@ -217,15 +215,15 @@ window.PHOTOS = [
    story    = life history, newest last (custom gear only) */
 window.PASSPORT = {
   "black-box": {
-    lent: 7, repairs: 2, newPrice: 600, kg: 1.2,
-    material: "Recycled cardboard, water-based matte black paint",
-    end: "Ports and hardware move to the next box; cardboard goes to paper recycling.",
+    real: true,
+    lent: 3, repairs: 0, newPrice: 600, kg: 1.2, // newPrice and kg are estimates
+    material: "Cardboard box, painted black inside",
+    end: "Plan: the cardboard goes to paper recycling.",
     story: [
-      ["2025 Sep", "Built from delivery boxes for our soap bubble project."],
-      ["2025 Nov", "First loans: about three other groups borrowed it."],
-      ["2026 Mar", "Worn lid re-cut and the inside repainted."],
-      ["2026 Sep", "New lamp insert added for photosynthesis. No new box built."],
-      ["2026 Dec", "Out on loan for the floating leaf disk assay."],
+      ["2026 Oct", "Built after our first test shot on 30 September, when room reflections hid the bubble colors."],
+      ["2026 Oct", "Used to film our soap bubble experiment on 21 and 24 October."],
+      ["Afterwards", "Borrowed three times by other groups."],
+      ["2026 Dec", "Used again for our photosynthesis project. No new box built."],
     ],
   },
   "light-table": {
@@ -233,9 +231,7 @@ window.PASSPORT = {
     material: "Recycled cardboard, white paper, clear tape",
     end: "Paper top is replaced when it yellows; the frame is reused or recycled.",
     story: [
-      ["2025 Sep", "Built alongside the Black Box for bubble colors."],
-      ["2026 Jan", "Paper top replaced after five loans."],
-      ["2026 Oct", "Second unit made from a returned box's offcuts."],
+      ["2026 Oct", "Built alongside the Black Box for bubble colors."],
     ],
   },
   "mesh-frames": {

@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=26">
+  <link rel="stylesheet" href="assets/css/style.css?v=27">
 </head>
 <body data-page="loop">
 <main>
@@ -118,7 +118,7 @@
           <li><strong>New gear nobody had to buy</strong>: every loan beyond our own stock would otherwise have been a new purchase. We multiply those loans by each item's weight.</li>
           <li><strong>Saved by students</strong> is the price of buying each item new, minus a four-week rental, for every loan.</li>
         </ul>
-        <p class="muted" style="font-size:14px;margin-top:14px">These are estimates from sample data for this demo. Mark a request as “In use” or “Returned” in the <a href="staff.html">staff view</a> and the numbers grow.</p>
+        <p class="muted" style="font-size:14px;margin-top:14px">The history of our Black Box is real. The other loan and repair figures are sample data for this demo, and all weights and new prices are estimates. Mark a request as “In use” or “Returned” in the <a href="staff.html">staff view</a> and the numbers grow.</p>
       </div>
     </div>
   </section>
@@ -132,8 +132,8 @@
   </section>
 </main>
 
-<script src="assets/js/data.js?v=26"></script>
-<script src="assets/js/main.js?v=26"></script>
+<script src="assets/js/data.js?v=27"></script>
+<script src="assets/js/main.js?v=27"></script>
 <script>
   // Loop steps (R strategies in tags). Two per idea, in the order of SITE.nameWords.
   const STEPS = [
@@ -141,7 +141,7 @@
     { label: "Make", r: ["Reduce"], title: "Make from what already exists", text: "We build from delivery boxes, offcuts and parts recovered from retired gear before buying anything new." },
     { label: "Lend", r: ["Reuse"], title: "Lend, don't sell", text: "Teams borrow by the week and we keep ownership, so the gear never ends up forgotten in a storeroom." },
     { label: "Return", r: ["Reuse"], title: "Return and check", text: "Every piece is cleaned, checked and logged in its gear passport, along with the team's notes on what to improve." },
-    { label: "Repair", r: ["Repair", "Refurbish", "Remanufacture"], title: "Repair and upgrade", text: "Worn parts are fixed. Good ideas become upgrades, like the lamp insert that turned our bubble Black Box into a photosynthesis box." },
+    { label: "Repair", r: ["Repair", "Refurbish", "Remanufacture"], title: "Repair and upgrade", text: "Worn parts are fixed. Good ideas become upgrades, like the desk lamp that let us use our bubble Black Box for photosynthesis." },
     { label: "Recover", r: ["Repurpose", "Recycle"], title: "Recover parts and materials", text: "When a piece can't be fixed, we keep its parts for the next build and send the rest to paper, glass or e-waste recycling." },
   ];
 
@@ -207,7 +207,7 @@
   const box = Gear.find("black-box"), bp = Impact.item(box), perLoan = box.price * Impact.LOAN_WEEKS;
   document.getElementById("example").innerHTML = `
     <div><p class="eyebrow" style="margin-bottom:10px">Example: our Black Box</p>
-      <p>Each four-week loan earns <strong>${Gear.price(perLoan)}</strong>. Our two boxes have gone out <strong>${bp.lent} times</strong> so far, earning <strong>${Gear.price((perLoan * bp.lent).toLocaleString("en-US"))}</strong>, with ${bp.repairs} repairs along the way. Sold once, a box would earn once and then sit in a cupboard.</p></div>
+      <p>At ${Gear.price(box.price)} a week, a four-week loan would earn <strong>${Gear.price(perLoan)}</strong>. Our Black Box has already been borrowed <strong>${bp.lent} times</strong>${bp.repairs ? "" : ", with no repairs needed so far"}. As paid loans, that would be <strong>${Gear.price((perLoan * bp.lent).toLocaleString("en-US"))}</strong>, and the box is still in use.</p></div>
     <a class="btn btn-ghost" href="samples.html#black-box-passport">See its passport</a>`;
 
   // Buy vs borrow
