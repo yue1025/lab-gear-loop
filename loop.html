@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=24">
+  <link rel="stylesheet" href="assets/css/style.css?v=25">
 </head>
 <body data-page="loop">
 <main>
@@ -40,10 +40,10 @@
       <div class="cx-diagram reveal">
         <svg id="loop-svg" viewBox="0 0 560 560" role="img" aria-labelledby="loop-title loop-desc">
           <title id="loop-title">Our circular loop</title>
-          <desc id="loop-desc">Six steps in a circle: design, make, lend, return and check, repair and upgrade, recover. Most gear goes from repair straight back to lending. Recovered parts feed the next design.</desc>
+          <desc id="loop-desc">Six steps in a circle, in three groups. Craft: design and make. Carry: lend and return. Circulate: repair and recover. Most gear goes from repair straight back to lending. Recovered parts feed the next design.</desc>
         </svg>
       </div>
-      <ol class="cx-steps" id="steps"></ol>
+      <div class="cx-groups" id="steps"></div>
     </div>
   </section>
 
@@ -132,10 +132,10 @@
   </section>
 </main>
 
-<script src="assets/js/data.js?v=24"></script>
-<script src="assets/js/main.js?v=24"></script>
+<script src="assets/js/data.js?v=25"></script>
+<script src="assets/js/main.js?v=25"></script>
 <script>
-  // Loop steps (R strategies in tags)
+  // Loop steps (R strategies in tags). Two per idea, in the order of SITE.nameWords.
   const STEPS = [
     { label: "Design", r: ["Rethink"], title: "Design to be taken apart", text: "Slot joints and screws instead of glue, and shared sizes so parts swap between pieces. If one part breaks, only that part is replaced." },
     { label: "Make", r: ["Reduce"], title: "Make from what already exists", text: "We build from delivery boxes, offcuts and parts recovered from retired gear before buying anything new." },
@@ -149,21 +149,26 @@
   const svg = document.getElementById("loop-svg");
   const C = 280, R = 200, NODE = 46;
   const pt = (deg, r = R) => [C + r * Math.cos((deg * Math.PI) / 180), C + r * Math.sin((deg * Math.PI) / 180)];
-  const ang = (i) => -90 + i * 60;
+  const ang = (i) => 180 + i * 60; // starts at the left, so each idea sits top left, top right, bottom
   let g = `<defs>
       <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l7 4-7 4" fill="none" stroke="#94a3b3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
       <marker id="arr-ok" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l7 4-7 4" fill="none" stroke="#6cc8a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
     </defs>`;
+  // One soft band per idea, behind its two steps
+  SITE.nameWords.forEach((w, k) => {
+    const [x1, y1] = pt(ang(k * 2)), [x2, y2] = pt(ang(k * 2 + 1)), [tx, ty] = pt(ang(k * 2) + 30, R + 32);
+    g += `<path class="cx-band" d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}"/><text class="cx-band-label" x="${tx.toFixed(1)}" y="${(ty + 6).toFixed(1)}" text-anchor="middle">${w.word}</text>`;
+  });
   STEPS.forEach((s, i) => {
     const a1 = ang(i) + 17, a2 = ang(i + 1) - 17, [x1, y1] = pt(a1), [x2, y2] = pt(a2);
     g += `<path class="cx-arc ${i === 5 ? "close" : ""}" d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" marker-end="url(#arr)"/>`;
   });
   // Shortcut: most gear goes from repair straight back to lending
   const [rx, ry] = pt(ang(4)), [lx, ly] = pt(ang(2));
-  g += `<path class="cx-short" d="M${(rx + NODE + 8).toFixed(1)} ${ry.toFixed(1)} L${(lx - NODE - 10).toFixed(1)} ${ly.toFixed(1)}" marker-end="url(#arr-ok)"/>`;
-  g += `<text class="cx-short-label" x="${C}" y="${(ry - 30).toFixed(1)}" text-anchor="middle">most gear goes</text><text class="cx-short-label" x="${C}" y="${(ry - 14).toFixed(1)}" text-anchor="middle">straight back</text>`;
+  g += `<path class="cx-short" d="M${rx.toFixed(1)} ${(ry - NODE - 8).toFixed(1)} L${lx.toFixed(1)} ${(ly + NODE + 10).toFixed(1)}" marker-end="url(#arr-ok)"/>`;
+  g += `<text class="cx-short-label" x="${(rx - 14).toFixed(1)}" y="${C + 62}" text-anchor="end">most gear goes</text><text class="cx-short-label" x="${(rx - 14).toFixed(1)}" y="${C + 78}" text-anchor="end">straight back</text>`;
   // Closing note on the last arc
-  const [nx, ny] = pt(-120, R + 40);
+  const [nx, ny] = pt(150, R + 62);
   g += `<text class="cx-arc-label" x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle">parts feed</text><text class="cx-arc-label" x="${nx.toFixed(1)}" y="${(ny + 16).toFixed(1)}" text-anchor="middle">the next build</text>`;
   g += `<text class="cx-center" x="${C}" y="${C - 20}" text-anchor="middle">Keep it</text><text class="cx-center em" x="${C}" y="${C + 12}" text-anchor="middle">in the loop</text>`;
   STEPS.forEach((s, i) => {
@@ -174,13 +179,18 @@
 
   // Step list
   const list = document.getElementById("steps");
-  list.innerHTML = STEPS.map((s, i) => `
-    <li class="cx-step reveal" data-i="${i}" tabindex="0">
-      <span class="cx-step-n">${String(i + 1).padStart(2, "0")}</span>
-      <div><h3>${s.title}</h3><p>${s.text}</p><div class="tag-row">${s.r.map((r) => `<span class="tag r">${r}</span>`).join("")}</div></div>
-    </li>`).join("");
+  const stepItem = (s, i) => `
+      <li class="cx-step reveal" data-i="${i}" tabindex="0">
+        <span class="cx-step-n">${String(i + 1).padStart(2, "0")}</span>
+        <div><h3>${s.title}</h3><p>${s.text}</p><div class="tag-row">${s.r.map((r) => `<span class="tag r">${r}</span>`).join("")}</div></div>
+      </li>`;
+  list.innerHTML = SITE.nameWords.map((w, k) => `
+    <section class="cx-group" aria-labelledby="idea-${k}">
+      <h2 class="cx-group-title reveal" id="idea-${k}">${w.word}</h2>
+      <ol class="cx-steps" start="${k * 2 + 1}">${[0, 1].map((n) => stepItem(STEPS[k * 2 + n], k * 2 + n)).join("")}</ol>
+    </section>`).join("");
   observeReveal(list); // added after main.js ran, so register them here
-  const nodes = [...svg.querySelectorAll(".cx-node")], items = [...list.children];
+  const nodes = [...svg.querySelectorAll(".cx-node")], items = [...list.querySelectorAll(".cx-step")];
   function on(i) {
     nodes.forEach((n) => n.classList.toggle("on", +n.dataset.i === i));
     items.forEach((n) => n.classList.toggle("on", +n.dataset.i === i));

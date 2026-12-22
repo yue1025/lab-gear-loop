@@ -3,11 +3,24 @@
 window.SITE = {
   // Company name: keep this exact capitalisation. The logo is not final yet.
   brand: "cOrtrit",
-  // The three C ideas behind the name ("tri" = three). Shown on the About page (cards) and the home page (one line).
+  // The three C ideas behind the name ("tri" = three). They structure the loop on every page.
+  // steps: the two loop steps in each idea. text: About page. teams: home page, written for borrowers.
   nameWords: [
-    { word: "Craft", text: "We build gear to fit your experiment." },
-    { word: "Carry", text: "When you're done, we carry it on to the next team." },
-    { word: "Circulate", text: "We take it back, repair it and send it out again." },
+    {
+      word: "Craft", steps: ["Design", "Make"],
+      text: "We design gear to fit your experiment and make it to last.",
+      teams: "Tell us what your experiment needs. We design a piece to fit and make it, or prepare one from our library.",
+    },
+    {
+      word: "Carry", steps: ["Lend", "Return"],
+      text: "We lend it to one team, take it back and check it, ready for the next.",
+      teams: "We lend it to you for as long as your project runs. When you're done, you return it and we check it.",
+    },
+    {
+      word: "Circulate", steps: ["Repair", "Recover"],
+      text: "We repair it and send it out again. If it can't be fixed, we recover its parts for the next build.",
+      teams: "We repair it and lend it to the next team. If it can't be fixed, we recover its parts for the next build.",
+    },
   ],
   tagline: "Custom lab gear for student research. Borrowed, returned, reused.",
   email: "hello@example.com",

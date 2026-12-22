@@ -779,3 +779,29 @@ button.zoom:focus-visible { outline: 2px solid var(--brand-text); outline-offset
 .keep-case { text-transform: none; } /* keeps the capitalisation of cOrtrit */
 .name-line { color: var(--muted); font-size: 16px; }
 .name-line span { color: var(--text); font-weight: 600; margin-right: 6px; }
+
+/* ---------- The three ideas: Craft, Carry, Circulate ---------- */
+.loop-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 834px) { .loop-3 { grid-template-columns: 1fr; } }
+.cx-band { fill: none; stroke: rgba(44, 99, 184, 0.13); stroke-width: 124; stroke-linecap: round; }
+.cx-band-label { fill: var(--brand-hover); font-family: var(--display); font-size: 19px; font-style: italic; font-weight: 500; }
+.cx-groups { display: grid; gap: 22px; }
+.cx-group-title { color: var(--brand-hover); font-size: 24px; font-style: italic; font-weight: 500; padding: 0 16px 8px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.how-group { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; padding: 44px 0; border-top: 1px solid var(--line); }
+.how-group:first-child { border-top: 0; padding-top: 0; }
+.how-group:last-child { padding-bottom: 0; }
+.how-head .step-num { margin: 16px 0 0; }
+.how-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+.how-steps li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; }
+.how-steps h3 { font-size: 19px; font-weight: 600; margin-bottom: 6px; }
+.how-steps p { color: var(--muted); font-size: 16px; }
+@media (max-width: 834px) {
+  .how-group { grid-template-columns: 1fr; gap: 24px; }
+  .how-steps li { grid-template-columns: 34px 1fr; }
+}
+@media (max-width: 640px) {
+  .cx-node .l { font-size: 20px; }
+  .cx-node .n { font-size: 14px; }
+  .cx-band-label { font-size: 23px; }
+  .cx-short-label, .cx-arc-label { font-size: 13px; }
+}

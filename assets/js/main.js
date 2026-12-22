@@ -89,13 +89,14 @@
   document.querySelectorAll("[data-brand]").forEach((el) => (el.textContent = S.brand));
   document.title = document.title.replace("{brand}", S.brand);
 
-  // Meaning of the name: words live in data.js
+  // The three ideas behind the name: words live in data.js
   document.querySelectorAll("[data-name-words]").forEach((el) => (el.textContent = S.nameWords.map((w) => w.word + ".").join(" ")));
-  const nameCards = document.getElementById("name-cards");
-  if (nameCards)
-    nameCards.innerHTML = S.nameWords
-      .map((w, i) => '<div class="card reveal" data-delay="' + i * 80 + '"><h3>' + w.word + "</h3><p>" + w.text + "</p></div>")
+  // Three cards, one per idea: data-idea-cards="text" (About) or "teams" (home)
+  document.querySelectorAll("[data-idea-cards]").forEach((el) => {
+    el.innerHTML = S.nameWords
+      .map((w, i) => '<div class="card reveal" data-delay="' + i * 80 + '"><div class="step-num">' + w.steps.join(" → ") + "</div><h3>" + w.word + "</h3><p>" + w[el.dataset.ideaCards] + "</p>" + (i < 2 ? '<span class="loop-arrow" aria-hidden="true">→</span>' : "") + "</div>")
       .join("");
+  });
 
   // Scroll reveal
   const io = "IntersectionObserver" in window
