@@ -89,6 +89,14 @@
   document.querySelectorAll("[data-brand]").forEach((el) => (el.textContent = S.brand));
   document.title = document.title.replace("{brand}", S.brand);
 
+  // Meaning of the name: words live in data.js
+  document.querySelectorAll("[data-name-words]").forEach((el) => (el.textContent = S.nameWords.map((w) => w.word + ".").join(" ")));
+  const nameCards = document.getElementById("name-cards");
+  if (nameCards)
+    nameCards.innerHTML = S.nameWords
+      .map((w, i) => '<div class="card reveal" data-delay="' + i * 80 + '"><h3>' + w.word + "</h3><p>" + w.text + "</p></div>")
+      .join("");
+
   // Scroll reveal
   const io = "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => {
