@@ -808,3 +808,12 @@ button.zoom:focus-visible { outline: 2px solid var(--brand-text); outline-offset
   .cx-band-label { font-size: 23px; }
   .cx-short-label, .cx-arc-label { font-size: 13px; }
 }
+
+/* ---------- Custom gear cards: price first, passport story on demand ---------- */
+.sample-body .price-row { margin-top: 0; padding: 4px 0 8px; }
+.sample-card, .passport { scroll-margin-top: 112px; } /* header height plus the 28px reveal shift */
+#samples:has(.passport-more[open]) { align-items: start; } /* one open passport doesn't stretch its neighbours */
+.passport-stats { margin-bottom: 0; }
+.passport-more { border-bottom: 0; border-top: 1px solid var(--line); margin-top: 14px; padding: 12px 0 0; }
+.passport-more summary { font-family: var(--font); font-size: 14px; align-items: center; }
+.passport-more .story { margin-top: 14px; }
