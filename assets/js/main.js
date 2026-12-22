@@ -3,8 +3,9 @@
   const S = window.SITE;
   const page = document.body.dataset.page || "";
 
-  const logoSvg =
-    '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#2c63b8" stroke-width="2"/><path d="M24.5 6.5l3 6.5-7 .5" fill="none" stroke="#2c63b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // The styled company name, shared by the header and footer. One unbroken word: no spaces between the parts.
+  // A logo can go inside .logo, before brandName(); .logo already sets the gap.
+  const brandName = () => '<span class="brand-name" translate="no">' + S.brand.replace("tri", "<i>tri</i>") + "</span>";
 
   const links = [
     ["experiments", "experiments.html", "Experiments"],
@@ -21,7 +22,7 @@
   header.className = "nav";
   header.innerHTML =
     '<div class="container nav-inner">' +
-    '<a class="logo" href="index.html">' + logoSvg + "<span>" + S.brand + "</span></a>" +
+    '<a class="logo" href="index.html" aria-label="' + S.brand + '">' + brandName() + "</a>" +
     '<nav class="nav-links" aria-label="Main">' +
     links.map(([k, h, t]) => '<a href="' + h + '"' + (k === page ? ' aria-current="page"' : "") + ">" + t + "</a>").join("") +
     reqLink("in-menu") +
@@ -42,7 +43,7 @@
   footer.innerHTML =
     '<div class="container">' +
     '<div class="footer-grid">' +
-    '<div><h4 class="footer-brand">' + S.brand + "</h4><p>" + S.tagline + "</p></div>" +
+    '<div><h4 class="footer-brand" aria-label="' + S.brand + '">' + brandName() + "</h4><p>" + S.tagline + "</p></div>" +
     '<div><h4>Explore</h4><a href="experiments.html">Experiments</a><a href="samples.html">Gear Library</a><a href="loop.html">Our Loop</a><a href="how-it-works.html">How It Works</a></div>' +
     '<div><h4>Your requests</h4><a href="request.html">Start a request</a><a href="my-requests.html">My Requests</a><a href="staff.html">Staff view</a></div>' +
     '<div><h4>Company</h4><a href="about.html">About</a><a href="mailto:' + S.email + '">Contact</a><a href="credits.html">Photo credits</a></div>' +

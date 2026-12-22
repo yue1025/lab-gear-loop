@@ -7,6 +7,7 @@
   --brand-ink: #ffffff;
   --brand-fill: #164593;
   --brand-fill-hover: #1c52a8;
+  --brand-name: #5a8fe0; /* "tri" in the company name */
   --brand-soft: rgba(44, 99, 184, 0.15);
   --ok: #6cc8a1;
   --warn: #e5b85c;
@@ -111,9 +112,11 @@ body::before {
   border-bottom: 1px solid var(--line);
 }
 .nav-inner { display: flex; align-items: center; gap: 28px; height: 68px; }
-.logo { display: flex; align-items: center; gap: 10px; color: var(--text); font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 26px; }
 .logo:hover { text-decoration: none; }
-.logo-mark { width: 26px; height: 26px; }
+/* The company name in the header and footer; its size comes from the parent */
+.brand-name { color: var(--text); font-family: var(--display); font-weight: 600; line-height: 1; letter-spacing: -0.015em; white-space: nowrap; }
+.brand-name i { color: var(--brand-name); font-style: italic; }
 .nav-links { display: flex; gap: 26px; margin-left: auto; }
 .nav-links a { color: var(--muted); font-size: 14px; transition: color 0.24s var(--ease); }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); text-decoration: none; }
@@ -332,7 +335,7 @@ details p { margin-top: 12px; color: var(--muted); }
 .footer { color: var(--faint); font-size: 12px; padding: 56px 0 32px; position: relative; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
 .footer h4 { color: var(--text); font-family: var(--mono); font-size: 11px; margin: 0 0 14px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
-.footer h4.footer-brand { text-transform: none; font-size: 13px; letter-spacing: 0.04em; } /* keeps the capitalisation of cOrtrit */
+.footer h4.footer-brand { font-size: 21px; line-height: 1; text-transform: none; } /* keeps the capitalisation of cOrtrit */
 .footer p { max-width: 280px; }
 .footer a { color: var(--muted); display: block; margin-bottom: 8px; }
 .footer a:hover { color: var(--text); text-decoration: none; }
@@ -768,7 +771,7 @@ button.zoom:focus-visible { outline: 2px solid var(--brand-text); outline-offset
 .passport-more .story { margin-top: 14px; }
 
 /* ---------- Header layout: all breakpoints in one place ---------- */
-.logo span, .nav-links a, .nav-req, .nav .btn { white-space: nowrap; }
+.nav-links a, .nav-req, .nav .btn { white-space: nowrap; }
 .nav-links .in-menu { display: none; }
 .nav-req { color: var(--muted); font-size: 14px; padding-left: 24px; border-left: 1px solid var(--line-strong); transition: color 0.24s var(--ease); }
 .nav-req:hover, .nav-req[aria-current="page"] { color: var(--text); text-decoration: none; }
@@ -789,4 +792,4 @@ button.zoom:focus-visible { outline: 2px solid var(--brand-text); outline-offset
   .nav-links .in-menu { display: block; }
   .list-btn { margin-left: auto; }
 }
-@media (max-width: 480px) { .list-label { display: none; } }
+@media (max-width: 480px) { .list-label { display: none; } .logo { font-size: 24px; } }
