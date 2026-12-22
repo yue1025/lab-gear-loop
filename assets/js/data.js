@@ -222,7 +222,7 @@ window.PASSPORT = {
     end: "Ports and hardware move to the next box; cardboard goes to paper recycling.",
     story: [
       ["2025 Sep", "Built from delivery boxes for our soap bubble project."],
-      ["2025 Nov", "First loans: three teams filming thin films."],
+      ["2025 Nov", "First loans: about three other groups borrowed it."],
       ["2026 Mar", "Worn lid re-cut and the inside repainted."],
       ["2026 Sep", "New lamp insert added for photosynthesis. No new box built."],
       ["2026 Dec", "Out on loan for the floating leaf disk assay."],
