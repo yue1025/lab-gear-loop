@@ -94,6 +94,9 @@ body::before {
 .center { text-align: center; }
 .muted { color: var(--muted); }
 .eyebrow { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; color: var(--brand-text); text-transform: uppercase; margin-bottom: 20px; }
+/* No single word left on the last line */
+.h-xl, .h-lg, .stat-label { text-wrap: balance; }
+.lead, .impact-note { text-wrap: pretty; }
 .h-xl { font-size: clamp(40px, 6vw, 76px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.06; }
 .h-lg { font-size: clamp(30px, 4vw, 50px); font-weight: 600; letter-spacing: -0.015em; }
 .h-md { font-size: clamp(22px, 2.4vw, 28px); font-weight: 600; letter-spacing: -0.02em; }
@@ -487,8 +490,9 @@ a.photo-card:hover { transform: none; }
   .slider-arrow { display: none; }
 }
 /* Short phones: leave room so the dots never sit on the buttons */
-@media (max-width: 640px) { .hero-slider { min-height: 640px; } .slogan { font-size: clamp(48px, 15vw, 64px); } }
-@media (max-width: 359px) { .hero-slider { min-height: 690px; } }
+@media (max-width: 640px) { .hero-slider { min-height: 660px; } .slide-content .lead { margin: 20px auto 28px; } .slogan { font-size: clamp(48px, 15vw, 64px); } }
+@media (max-width: 359px) { .hero-slider { min-height: 712px; } }
+@media (min-width: 641px) and (max-height: 700px) { .slide-content .lead { margin: 18px auto 26px; } }
 .slide.dim::after { background: radial-gradient(ellipse 60% 55% at 50% 48%, rgba(10, 14, 19, 0.78), rgba(10, 14, 19, 0.45) 80%), linear-gradient(180deg, rgba(10, 14, 19, 0.5) 0%, rgba(10, 14, 19, 0.2) 40%, var(--bg) 100%); }
 @media (max-width: 640px) { .lab-body .tag { font-family: var(--font); white-space: nowrap; } }
 /* Over photos, accents are white: blue is hard to read on the rainbow bubble */

@@ -8,21 +8,21 @@ window.SITE = {
   nameWords: [
     {
       word: "Craft", steps: ["Design", "Make"],
-      text: "We design gear to fit your experiment and make it to last.",
-      teams: "Tell us what your experiment needs. We design a piece to fit and make it, or prepare one from our library.",
+      text: "We design gear for your experiment and build it so it lasts.",
+      teams: "Tell us what you need. We'll make it, or find something in our library that works.",
     },
     {
       word: "Carry", steps: ["Lend", "Return"],
-      text: "We lend it to one team, take it back and check it, ready for the next.",
-      teams: "We lend it to you for as long as your project runs. When you're done, you return it and we check it.",
+      text: "We lend it to a team. When they're finished, it comes back and we check it.",
+      teams: "Use it for as long as your project takes, then bring it back and we'll check it.",
     },
     {
       word: "Circulate", steps: ["Repair", "Recover"],
-      text: "We repair it and send it out again. If it can't be fixed, we recover its parts for the next build.",
-      teams: "We repair it and lend it to the next team. If it can't be fixed, we recover its parts for the next build.",
+      text: "We fix it if we need to, then lend it again. If we can't fix it, we save the parts.",
+      teams: "We fix what's worn out and lend it to the next team. If it can't be fixed, we keep the parts for something new.",
     },
   ],
-  tagline: "Custom lab gear for student research. Borrowed, returned, reused.",
+  tagline: "We make lab gear for student experiments and lend it out.",
   email: "hello@example.com",
   currency: "NT$",
   priceUnit: "week",
@@ -39,7 +39,7 @@ window.COURSES = [
     summary:
       "The colors on a bubble come from light reflecting off both surfaces of a film thinner than a micron. As the film drains and thins, the colors shift in a predictable order, so the color tells you the thickness.",
     whyHard:
-      "A bubble is a curved mirror. In a normal room it reflects the ceiling, lamps and people, and the interference colors get buried in that noise. You need a dark surround and an even, bright white light source, and nothing on the market is sized for a desk-top bubble.",
+      "A bubble works like a curved mirror, so it reflects the ceiling, the lights and you. That makes the colors really hard to see. You need something dark around it and an even white light, and we couldn't find anything the right size.",
     directions: [
       {
         title: "Recipe vs. lifetime",
@@ -66,7 +66,7 @@ window.COURSES = [
     ],
     caseStudy: {
       title: "Case study: “Rainbow on a Film”",
-      text: "Our own team used the Black Box and Diffuse Light Table to film 15 bubbles across three recipes. With extra glycerin, the median lifetime rose from 47.8 s to 321.7 s, about 6.7 times longer.",
+      text: "We used the Black Box and Diffuse Light Table to film 15 bubbles with three recipes. With extra glycerin, the median lifetime went from 47.8 s to 321.7 s, about 6.7 times longer.",
     },
   },
   {
@@ -80,7 +80,7 @@ window.COURSES = [
     summary:
       "Leaf disks sink in a bicarbonate solution once the air is drawn out of them. As they photosynthesize, oxygen builds up inside and they float again. The time it takes them to rise is a simple measure of the photosynthesis rate.",
     whyHard:
-      "To vary only the light, you have to block room light completely, keep the lamp distance fixed, and step the intensity down in repeatable amounts. A desk lamp alone cannot do that.",
+      "If you only want to test the light, you have to block the room light, keep the lamp at the same distance, and make the light weaker by the same amount each time. You can't do that with just a desk lamp.",
     directions: [
       {
         title: "Light intensity vs. rate",
@@ -105,8 +105,8 @@ window.COURSES = [
       { id: "balance", qty: 1 }, { id: "cylinder", qty: 1 }, { id: "stopwatch", qty: 1 },
     ],
     caseStudy: {
-      title: "Reuse in action",
-      text: "This setup reuses the same Black Box first built for the bubble project, now with a desk lamp. One box, two research projects.",
+      title: "Same box, new project",
+      text: "This is the same Black Box we made for the bubble project, just with a desk lamp added.",
     },
   },
 ];
