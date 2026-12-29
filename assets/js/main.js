@@ -3,8 +3,9 @@
   const S = window.SITE;
   const page = document.body.dataset.page || "";
 
-  // The team's wordmark, shared by the header and footer. Keep the drawing as it is; CSS sets only its height.
-  const wordmark = '<img class="wordmark" src="assets/img/wordmark.svg?v=2" width="421" height="109" alt="' + S.brand + '">';
+  // The team's logo, shared by the header and footer: the mark stands in for the small c, so the alt text gives the full name.
+  // Keep the drawing as it is; CSS sets only its height.
+  const wordmark = '<img class="wordmark" src="assets/img/logo-header-on-dark.svg?v=1" width="481" height="115" alt="' + S.brand + '">';
 
   const links = [
     ["experiments", "experiments.html", "Experiments"],
