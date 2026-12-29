@@ -644,6 +644,8 @@ button.zoom:focus-visible { outline: 2px solid var(--brand-text); outline-offset
 .passport-stats strong { font-size: 24px; }
 .impact-note { text-align: center; margin-top: 40px; font-size: 14px; color: var(--faint); }
 .impact-note a { color: var(--muted); }
+.demo-note { margin-top: 40px; font-size: 14px; color: var(--faint); }
+.demo-note a { color: var(--muted); }
 
 /* ---------- Our Loop page ---------- */
 .cx-loop { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }

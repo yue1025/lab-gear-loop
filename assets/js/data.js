@@ -106,7 +106,7 @@ window.COURSES = [
     ],
     caseStudy: {
       title: "Same box, new project",
-      text: "This is the same Black Box we made for the bubble project, just with a desk lamp added.",
+      text: "This is the same Black Box we made for the bubble project, with a desk lamp added.",
     },
   },
 ];
